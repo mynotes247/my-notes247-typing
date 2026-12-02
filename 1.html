@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My_Notes 247 - CPCT, MPHC AG3 & JJA Edition</title>
+    <style>
+        body { background-color: #eef2f5; font-family: Arial, sans-serif; user-select: none; padding: 10px; margin: 0; }
+        
+        .navbar { background-color: #212529; color: white; padding: 10px 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .navbar-brand { font-weight: bold; font-size: 1.2rem; color: #ffc107; text-decoration: none; }
+        .nav-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        
+        .nav-tabs { display: flex; background: #fff; padding: 5px; list-style: none; overflow-x: auto; gap: 6px; margin: 10px 0 0 0; border-radius: 6px 6px 0 0; border-bottom: 2px solid #dee2e6; }
+        .nav-link { background: #f8f9fa; border: 1px solid #ced4da; padding: 7px 14px; cursor: pointer; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+        .nav-link.active { background: #0d6efd; color: white; border-color: #0d6efd; }
+
+        .font-mangal { font-family: "Mangal", "Nirmala UI", Arial, sans-serif; font-size: 1.45rem; line-height: 2.4rem; }
+        .font-english { font-family: "Courier New", Courier, monospace; font-size: 1.3rem; line-height: 2.2rem; }
+
+        .typing-box { padding: 15px; border-radius: 8px; min-height: 135px; max-height: 180px; overflow-y: auto; background: #ffffff; border: 2px solid #ced4da; white-space: pre-wrap; word-break: break-word; }
+        .user-textarea { width: 100%; height: 125px; padding: 15px; border-radius: 8px; border: 2px solid #0d6efd; background: #ffffff; resize: none; outline: none; box-sizing: border-box; }
+
+        .stat-card { background: #f8f9fa; border-radius: 8px; padding: 8px; text-align: center; border: 1px solid #e9ecef; }
+        .stat-val { font-size: 1.3rem; font-weight: 700; color: #0d6efd; }
+        .stat-lbl { font-size: 0.7rem; color: #6c757d; text-transform: uppercase; font-weight: 600; }
+        
+        .container-fluid { background: #fff; padding: 15px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+        .col-md-3 { flex: 1; min-width: 200px; }
+        .col-md-2 { flex: 1; min-width: 140px; }
+        .col-md-4 { flex: 1; min-width: 180px; }
+        .col-md-6 { flex: 1; min-width: 240px; }
+        .col-md-12 { width: 100%; }
+        
+        .form-label { font-weight: bold; font-size: 0.85rem; display: block; margin-bottom: 4px; color: #495057; }
+        .form-select, .form-control { width: 100%; padding: 6px 10px; font-size: 0.9rem; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        
+        .btn { padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border-radius: 4px; cursor: pointer; border: none; }
+        .btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+        .btn-success { background: #198754; color: white; }
+        .btn-warning { background: #ffc107; color: #000; }
+        .btn-info { background: #0dcaf0; color: #000; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-primary { background: #0d6efd; color: white; }
+        .btn-dark { background: #495057; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        
+        .plan-tab-btn { background: #f8f9fa; color: #333; border: 1px solid #ced4da; padding: 6px 12px; font-weight: 600; border-radius: 4px; cursor: pointer; }
+        .plan-tab-btn.active-plan-tab { background: #0d6efd; color: white; border-color: #0d6efd; }
+        
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .bg-success { background: #198754; color: white; }
+        .bg-warning { background: #ffc107; color: #000; }
+        .bg-info { background: #0dcaf0; color: #000; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; overflow-y: auto; }
+        .modal-dialog { background: #fff; width: 90%; max-width: 780px; margin: 30px auto; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .modal-header { background: #212529; color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 20px; }
+        .btn-close { background: transparent; color: white; border: none; font-size: 1.2rem; cursor: pointer; }
+
+        .pricing-card { border: 2px solid #dee2e6; border-radius: 8px; padding: 10px; text-align: center; background: #fff; cursor: pointer; height: 100%; }
+        .pricing-card:hover { border-color: #0d6efd; }
+        .pricing-card.selected { border-color: #198754; background: #f4fbf7; }
+
+        .key-box { background: #f8f9fa; border: 1px solid #ced4da; border-radius: 6px; padding: 12px; margin-top: 10px; }
+        .key-list { max-height: 220px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px; background: #fff; font-size: 0.85rem; }
+        .key-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #f1f3f5; gap: 8px; }
+        .key-item:last-child { border-bottom: none; }
+        
+        .char-correct { color: #198754; background-color: #d1e7dd; font-weight: bold; }
+        .char-incorrect { color: #dc3545; background-color: #f8d7da; text-decoration: underline; font-weight: bold; }
+        .char-current { background-color: #cfe2ff; border-left: 2px solid #0d6efd; color: #000; }
+        .char-pending { color: #6c757d; }
+
+        .cloud-status { font-size: 0.78rem; padding: 4px 8px; border-radius: 4px; background: #e9ecef; color: #495057; display: inline-block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a class="navbar-brand" href="#">⌨ My_Notes 247 (CPCT, MPHC AG3 & JJA Edition)</a>
+        <div class="nav-buttons">
+            <span id="studentInfoBadge" class="badge bg-info" style="display: none;"></span>
+            <span id="activePlanBadge" class="badge bg-success">Plan: Free Mode (Max 2 Min)</span>
+            <button id="studentLoginBtn" class="btn btn-primary btn-sm" onclick="openModal('loginModal')">Student Login</button>
+            <button id="studentLogoutBtn" class="btn btn-secondary btn-sm" style="display: none;" onclick="logoutStudent()">Logout</button>
+            <button class="btn btn-info btn-sm" onclick="openMyPlansModal()">My Plans</button>
+            <button class="btn btn-warning btn-sm" onclick="openModal('upgradeModal')">Buy Pro</button>
+            <button id="adminPanelBtn" class="btn btn-dark btn-sm" style="display: none;" onclick="openAdminModal()">Admin Panel</button>
+        </div>
+    </div>
+
+    <ul class="nav-tabs" id="examTabs">
+        <li><button class="nav-link active" onclick="switchCategory(1)">1. CPCT Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(2)">2. CPCT English (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(3)">3. MPHC AG3 Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(4)">4. MPHC AG3 English (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(5)">5. MPHC JJA Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(6)">6. MPHC JJA English (20 Sets)</button></li>
+    </ul>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="form-label">Select Passage:</label>
+                <select id="passageSelect" class="form-select" onchange="loadSelectedPassage()"></select>
+            </div>
+            <div class="col-md-3" id="fontSelectCol">
+                <label class="form-label">Mangal Hindi Layout:</label>
+                <select id="fontSelect" class="form-select" onchange="applySelectedFont()">
+                    <option value="remington">Mangal (Remington Gail)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Duration (1-30 Min):</label>
+                <select id="timerSelect" class="form-select" onchange="handleTimerSelectionChange()">
+                    <option value="1">1 Minute</option>
+                    <option value="2" selected>2 Minutes (Free Max)</option>
+                    <option value="3">3 Minutes (Pro)</option>
+                    <option value="5">5 Minutes (Pro)</option>
+                    <option value="10">10 Minutes (Pro)</option>
+                    <option value="15">15 Minutes (Pro)</option>
+                    <option value="20">20 Minutes (Pro)</option>
+                    <option value="30">30 Minutes (Pro)</option>
+                </select>
+            </div>
+            <div class="col-md-2" style="padding-top: 22px;">
+                <div style="display: flex; gap: 10px; font-size: 0.85rem; font-weight: bold;">
+                    <label><input type="checkbox" id="toggleHighlight" checked onchange="renderReferenceText(document.getElementById('userInput').value)"> Highlight</label>
+                    <label><input type="checkbox" id="toggleBackspace" checked> Backspace</label>
+                </div>
+            </div>
+            <div class="col-md-2" style="padding-top: 20px; display: flex; gap: 5px;">
+                <button class="btn btn-danger" style="width: 100%;" onclick="resetTest()">Reset</button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span style="font-weight: bold; font-size: 0.85rem; color: #6c757d;">Reference Passage</span>
+                <span id="examRuleInfo" class="badge bg-success">Offline Mode Active</span>
+            </div>
+            <div id="referenceBox" class="typing-box font-mangal">Select passage and start typing.</div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <textarea id="userInput" class="user-textarea font-mangal" placeholder="यहाँ लिखना प्रारंभ करें..." oninput="handleTypingInput()" onkeydown="handleKeyDown(event)" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+
+        <div class="row" id="statsContainerRow">
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="timeDisp">2:00</div><div class="stat-lbl">Time Left</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="wpmDisp">0</div><div class="stat-lbl">Gross WPM</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="netWpmDisp">0</div><div class="stat-lbl">Net WPM</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="accuracyDisp">100%</div><div class="stat-lbl">Accuracy</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="backspaceDisp" style="color: #dc3545;">0</div><div class="stat-lbl">Backspaces</div></div></div>
+            <div class="col-md-2" id="marksCardCol"><div class="stat-card"><div class="stat-val" id="marksDisp" style="color: #0d6efd;">50.0</div><div class="stat-lbl">MPHC Marks</div></div></div>
+        </div>
+    </div>
+
+    <!-- Student Login Modal (Name + Mobile No -> Auto Pro Activation) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-dialog" style="max-width: 440px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Student Sign In</h5>
+                <button class="btn-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.88rem; color: #555; margin-top: 0;">Enter your full name and registered mobile number to check and activate your Pro subscription automatically.</p>
+                <div style="margin-bottom: 12px;">
+                    <label class="form-label">Full Name:</label>
+                    <input type="text" id="loginNameInput" class="form-control" placeholder="Enter your full name">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label class="form-label">Mobile Number (10 Digits):</label>
+                    <input type="tel" id="loginMobileInput" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number">
+                </div>
+                <button id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 9px;" onclick="loginStudent()">Sign In &amp; Check Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-dialog" style="max-width: 860px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Admin Panel - Student Pro Activation &amp; Key Manager</h5>
+                <button class="btn-close" onclick="closeModal('adminModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="adminLoginBox" style="text-align: center; padding: 10px 0;">
+                    <p style="font-size: 0.9rem; color: #495057; margin-top: 0;">Enter Admin PIN to unlock the panel:</p>
+                    <div style="display: flex; gap: 8px; max-width: 340px; margin: 0 auto;">
+                        <input type="password" id="adminPinInput" class="form-control" placeholder="Enter Admin PIN">
+                        <button class="btn btn-primary" onclick="verifyAdminPin()">Unlock</button>
+                    </div>
+                </div>
+
+                <div id="adminDashboardBox" style="display: none;">
+                    <div id="cloudStatusBanner" class="cloud-status">Database Status: Checking...</div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Student Full Name:</label>
+                            <input type="text" id="adminStudentNameInput" class="form-control" placeholder="Enter student full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Student Mobile Number (10 Digits):</label>
+                            <input type="tel" id="adminStudentMobileInput" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Select Exam / Plan Category:</label>
+                            <select id="adminExamSelect" class="form-select">
+                                <option value="CPCT">CPCT (Hindi + English)</option>
+                                <option value="MPHC_AG3">MP High Court AG3 (Hindi + English)</option>
+                                <option value="MPHC_JJA">MP High Court JJA (Hindi + English)</option>
+                                <option value="MPHC_ALL">MP High Court All (AG3 + JJA)</option>
+                                <option value="COMBO">CPCT + MP High Court Combo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Select Plan Validity:</label>
+                            <select id="adminPlanSelect" class="form-select">
+                                <option value="30|1 Month">1 Month (30 Days)</option>
+                                <option value="60|2 Months" selected>2 Months (60 Days)</option>
+                                <option value="90|3 Months">3 Months (90 Days)</option>
+                                <option value="180|6 Months">6 Months (180 Days)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="adminGenerateBtn" class="btn btn-success" style="width: 100%; padding: 9px;" onclick="generateUniqueKey()">Generate Key &amp; Link to Student Mobile</button>
+
+                    <div class="key-box">
+                        <label class="form-label">Generated Unique Key:</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="generatedKeyOutput" class="form-control" readonly placeholder="Click Generate to create &amp; link key" style="font-weight: bold; background: #fff;">
+                            <button class="btn btn-primary" onclick="copyGeneratedKey()">Copy Key</button>
+                        </div>
+                        <small id="generatedKeyMeta" style="color: #198754; font-weight: 600; display: block; margin-top: 6px;"></small>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                            <label class="form-label" style="margin:0;">Registered Students &amp; Keys (<span id="keysCountBadge">0</span>):</label>
+                            <div style="display: flex; gap: 6px;">
+                                <input type="text" id="adminSearchInput" class="form-control" style="width: 190px; padding: 3px 8px; font-size: 0.8rem;" placeholder="Search name or mobile..." oninput="renderGeneratedKeysList()">
+                                <button class="btn btn-sm btn-danger" onclick="deleteAllGeneratedKeys()">Delete All</button>
+                            </div>
+                        </div>
+                        <div id="adminKeysList" class="key-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 style="margin:0;">Typing Performance Result</h5>
+                <button class="btn-close" onclick="closeModal('resultModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TOTAL WORDS</small><br><strong id="resTotalWords" style="font-size:1.2rem;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>CORRECT</small><br><strong id="resCorrectWords" style="font-size:1.2rem; color:#198754;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>INCORRECT</small><br><strong id="resIncorrectWords" style="font-size:1.2rem; color:#dc3545;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>BACKSPACES</small><br><strong id="resBackspaces" style="font-size:1.2rem; color:#dc3545;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>GROSS SPEED</small><br><strong id="resGrossWpm" style="font-size:1.2rem; color:#0d6efd;">0 WPM</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>NET SPEED</small><br><strong id="resNetWpm" style="font-size:1.2rem; color:#198754;">0 WPM</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>ACCURACY</small><br><strong id="resAccuracy" style="font-size:1.2rem; color:#0dcaf0;">100%</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TIME TAKEN</small><br><strong id="resTimeTaken" style="font-size:1.2rem;">00:00</strong></div></div>
+                    <div class="col-md-12" id="resMarksBox"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>MPHC MARKS OBTAINED (Out of 50)</small><br><strong id="resMarks" style="font-size:1.5rem; color:#ffc107;">50.0 / 50</strong></div></div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; padding: 10px;" onclick="closeModal('resultModal'); resetTest();">Take Test Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Pro Modal -->
+    <div id="upgradeModal" class="modal">
+        <div class="modal-dialog" style="max-width: 800px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Pro Subscription Plans (CPCT, MPHC AG3 &amp; JJA)</h5>
+                <button class="btn-close" onclick="closeModal('upgradeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; gap: 5px; margin-bottom: 15px; justify-content: center; flex-wrap: wrap;" id="planTabNav">
+                    <button class="plan-tab-btn active-plan-tab" id="tabBtnCpct" onclick="switchPlanCategory('cpct')">CPCT Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnAg3" onclick="switchPlanCategory('ag3')">MPHC AG3 Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnJja" onclick="switchPlanCategory('jja')">MPHC JJA Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnCombo" onclick="switchPlanCategory('combo')">CPCT + MPHC Combo</button>
+                </div>
+
+                <div id="planCatCpct" class="row">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card selected" onclick="selectPlan('CPCT 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatAg3" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatJja" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatCombo" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 1 Month', 30, 149, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹149</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 2 Months', 60, 249, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹249</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 3 Months', 90, 349, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹349</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 6 Months', 180, 599, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹599</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div style="background: #fff8e6; border: 1px solid #ffc107; padding: 10px 14px; border-radius: 8px; text-align: center; margin-top: 14px; font-size: 0.88rem; color: #212529;">
+                    <strong>Support / Contact No.:</strong> <span id="proSupportContact">+91-8103776189</span> &nbsp;|&nbsp; Share your <strong>Full Name &amp; Mobile No.</strong> after payment, then use <strong>Student Login</strong> to activate your Pro Plan automatically.
+                </div>
+
+                <div style="background: #e8f8f0; border: 2px dashed #198754; padding: 15px; border-radius: 8px; text-align: center; margin-top: 12px;">
+                    <h5 style="color: #198754; margin-top:0;">Manual Activation Key (Optional)</h5>
+                    <p style="font-size: 0.85rem; color: #555;">Selected Plan: <strong id="selectedPlanNameText">CPCT 2 Months (₹149)</strong>. Enter an activation key below if you have one.</p>
+                    <input type="text" id="activationKeyInput" class="form-control" placeholder="Enter Unique Activation Key" style="margin-bottom: 10px; text-align: center; font-weight: bold;">
+                    <button class="btn btn-success" style="width: 100%;" onclick="activateProLicense()">Activate Plan Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Plans Modal -->
+    <div id="myPlansModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 style="margin:0;">My Subscription Status</h5>
+                <button class="btn-close" onclick="closeModal('myPlansModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <h4 id="modalPlanStatus" style="color: #6c757d;">Free Mode Active</h4>
+                <p id="modalPlanDesc" style="color: #555; font-size: 0.9rem;">Duration restricted to max 2 minutes in Free mode. Upgrade to Pro for 1 to 30 mins tests.</p>
+                <button class="btn btn-warning" style="width: 100%;" onclick="closeModal('myPlansModal'); openModal('upgradeModal');">Upgrade to Pro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat v9) for Cloud Sync across Admin & Student Devices -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // =========================================================================
+        // FIREBASE CONFIG (Paste your Firebase Project Config here)
+        // Without config, the app runs in Local Browser Mode.
+        // =========================================================================
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let db = null;
+        let isCloudReady = false;
+
+        function initFirebaseCloud() {
+            try {
+                if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined") {
+                    firebase.initializeApp(FIREBASE_CONFIG);
+                    db = firebase.firestore();
+                    isCloudReady = true;
+                }
+            } catch (e) {
+                console.warn("Firebase init skipped:", e);
+                isCloudReady = false;
+            }
+            updateCloudStatusUI();
+        }
+
+        function updateCloudStatusUI() {
+            const banner = document.getElementById("cloudStatusBanner");
+            if (!banner) return;
+            if (isCloudReady) {
+                banner.style.background = "#d1e7dd";
+                banner.style.color = "#0f5132";
+                banner.innerHTML = "<strong>Cloud Sync Active:</strong> Keys generated in Admin are stored online and auto-activate when the student signs in.";
+            } else {
+                banner.style.background = "#fff3cd";
+                banner.style.color = "#664d03";
+                banner.innerHTML = "<strong>Local Mode Active:</strong> Keys are currently stored in this browser only. Add <code>FIREBASE_CONFIG</code> to enable cross-device auto-activation.";
+            }
+        }
+
+        const ADMIN_PIN = "475661";
+        const STORAGE_KEYS_DB = "mynotes247_generated_keys_v2";
+        const STORAGE_STUDENT_SESSION = "mynotes247_student_session_v2";
+
+        let currentCategory = 1, timerInterval = null, timeLeft = 120, totalSelectedTime = 120, isTestRunning = false, backspaceCount = 0;
+        let testStartTime = null;
+        let originalPassageText = "";
+        let pendingChhotiIMatra = false;
+        
+        let isProActive = false;
+        let proExpiryTimestamp = null;
+        let selectedPlanName = "CPCT 2 Months";
+        let selectedPlanDays = 60;
+        let currentStudent = null;
+
+        const remingtonGailMap = {
+            '`': '़', '1': '१', '2': '२', '3': '३', '4': '४', '5': '५', '6': '६', '7': '७', '8': '८', '9': '९', '0': '०', '-': '-', '=': 'ृ',
+            'q': 'ु', 'w': 'ू', 'e': 'म', 'r': 'त', 't': 'ज', 'y': 'ल', 'u': 'न', 'i': 'प', 'o': 'व', 'p': 'च', '[': 'ख्', ']': ',', '\\': '?',
+            'a': 'ो', 's': 'े', 'd': 'क', 'f': 'ि', 'g': 'ह', 'h': 'ी', 'j': 'र', 'k': 'ा', 'l': 'स', ';': 'य', '\'': 'श्',
+            'z': '्र', 'x': 'ग', 'c': 'ब', 'v': 'अ', 'b': 'इ', 'n': 'द', 'm': 'उ', ',': 'ए', '.': 'ण्', '/': 'ध्',
+            'Q': 'फ', 'W': 'ॅ', 'E': 'म्', 'R': 'त्', 'T': 'ज्', 'Y': 'ल्', 'U': 'न्', 'I': 'प्', 'O': 'व्', 'P': 'च्', '{': 'क्ष्', '}': 'द्व', '|': '।',
+            'A': 'ा', 'S': 'ै', 'D': 'क्', 'F': 'थ्', 'G': 'ळ', 'H': 'भ्', 'J': 'श्र', 'K': 'ज्ञ', 'L': 'स्', ':': 'रू', '"': 'ष्',
+            'Z': 'र्', 'X': 'ग्', 'C': 'ब्', 'V': 'ट', 'B': 'ठ', 'N': 'छ', 'M': 'ड', '<': 'ढ', '>': 'झ', '?': 'घ्'
+        };
+
+        // =========================================================================
+        // 1. CPCT HINDI (SET 1 - SET 20)
+        // =========================================================================
+        let cpctHindiTexts = {
+            1: "एक जमाव जो आरंभ में विधि अनुकूल हो, अपने सदस्‍यों के अनुवर्ती कार्य द्वारा विधि उत्‍पीड़न जमाव में संशोधित हो सकता है। धारा 141 भारतीय दण्‍ड संहिता के साथ संलग्‍न स्‍पष्‍टीकरण में यह उपबंध है कि 'कोई जमाव जो इकट्ठा होते समय विधि उत्‍पीड़न नहीं था'",
+            2: "क्‍या शुष्‍क वायुमण्‍डल में आर्द्रता उत्‍पन्‍न की जा सकती है, क्‍या सुखे आसमान से वर्षा हो सकती है, यह प्रश्‍न इस प्रकार ही है, जिस प्रकार कि यह पूछना कि, क्‍या कठोर प्रकृति कोमल बनाई जा सकती है। मोटेतौर से यह प्रतीत होता है कि आधार न हो तो परिणाम कैसे उत्‍पन्‍न हो सकता है, पर वात यह है नही प्रकृति के अन्‍तराल का गहन अध्‍ययन करें तो प्रतीत होगा कि सर्वत्र बीज रूप से सभी पदार्थ और सभी परिस्थितियां मौजूद है। किसी वस्‍तु का कहीं पूर्णतया अभाव नहीं। बीज रूप से हर वस्‍तु हर जगह विद्यमान है। जो नही है, उसे भी प्रयत्‍न करने पर उगाया जा सकता है। कृत्रिम वर्षा के प्रयोग अब अधिक सफल होते जा रहे है और जहां बादल नही है, वहां बादल लाने तथा जिन बादलों में पानी नही है, उनमें बरसने वाली घटा उत्‍पन्‍न करना अब सत्‍य और प्रत्यक्ष होता जा रहा है। सोडियम क्लोराइड भरे गुब्‍बारे आकाश में उडाते है, वे एक निश्चित ऊंचाई पर जाकर अपने आप फट जाते है और वह नमक उस क्षेत्र में उडने वाले बादलों पर छिडक जाता है और वर्षा होने लगती है। कृत्रिम वर्षा की दूसरी विधि है, रासायनिक पदार्थ के संयोग से कृत्रिम बादल बनाना। हवा में जो नमी होती है, उसे एक जगह एकत्रित करने वाले रसायन यदि बिखेर दिये जायें तो समुद्र से उठने वाले मानसून की प्रतीक्षा न करनी पडेगी, स्‍थानीय वायु में भरा हुआ जल अंश ही सघन होकर बादलों के रूप में प्रकट होगा। कार्बन डाई ऑक्‍साइड को घनीभूत करके सूखी बर्फ की तरह जमा लिया जाता है और उसका बुरादा बादलों पर छिडका जाता है, इससे वे वर्षा करने की स्थिति में आ जाते है। सिल्वर ऑक्‍साइड का धुंआ छोडने से भी यही प्रयोजन पूरा हो सकता है। छोटे जल कणों को परस्‍पर एकत्रित होकर बडे जल कणों का रूप बना लेने और बूंद बनकर बरसने लगने की पृष्‍ठभूमि उपरोक्‍त रसायनों से बनाई जा सकती है। एक प्रयोग यह है कि जलता हुआ तेल आकाश में छोडकर उस धुंए से बादलों को आकर्षित किया जाये। यह प्रयोग अमेरिका में पूर्ण सफल रहा है। यज्ञ से वर्षा होने की बात भी इसी आधार पर साबित होती है। प्राचीन भारत के विज्ञानी इस रहस्‍य से परिचित थे। इसलिए उन्‍होंने धार्मिक और आध्‍यात्मिक प्रयोजन के साथ साथ उपयुक्‍त वर्षा कराने वाली प्रक्रिया का यज्ञ रूप में विकास किया। कृत्रिम वर्षा का शोधकार्य भारत में भी चल रहा है। कौंसिल आफ सांइटीफिक एण्‍ड इण्‍डस्टियल रिसर्च ने इसके लिए एक विशेष व्‍यवस्‍था की है। उसका नाम है, रेन एण्‍ड क्‍लाइड रिसर्च यूनिट। अन्‍य देशों में भी इस प्रकार के प्रयोग चल रहे है कि वर्षा कराने या रोकने का अधिकार अकेले इन्द्र देवता के हाथों में ही न रहे, वरना मनुष्‍य भी उसका अधिकारी, हिस्‍सेदार बन जाये। मनुष्‍य की प्रकृति जन्‍मजात होती है और वह बदली नहीं जा सकती। समाज की परिस्थितियां युग का परिपाक है, हम उसमें क्‍या कर सकते है, यह दोनों ही विचार निरर्थक और निराशावादी है। कृत्रिम वर्षा के सफल प्रयोगों पर दृष्टिपात करें तो यह आशा सहज ही वैध सकती है कि मानवी प्रकृति और समाज की परिस्थितियों को अभीष्‍ट दिशा में मोडा मरोडा नही जा सकता।",
+            3: "यहाँ CPCT Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ CPCT Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ CPCT Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            cpctHindiTexts[i] = `यहाँ CPCT Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        // =========================================================================
+        // 2. CPCT ENGLISH (SET 1 - SET 20)
+        // =========================================================================
+        let cpctEnglishTexts = {
+            1: "Lithosphere is the rigid outermost shell of a terrestrial type planet or natural satellite. It is composed of the crust and the portion of the upper mantle that behaves elastically on time scales of thousands of years or greater. The crust and upper mantle are distinguished on the basis of chemistry and mineralogy. Lithosphere includes the crust and the uppermost mantle which constitutes the hard and rigid outer layer of the Earth. The lithosphere is subdivided into tectonic plates. The lithosphere is underlain by the asthenosphere which is the hotter and deeper part of the upper mantle. The boundary between lithosphere and asthenosphere is defined by a difference in response to stress. The lithosphere remains rigid for long periods of geologic time in which it deforms elastically and through brittle failure while the asthenosphere deforms viscously and accommodates strain through plastic deformation. The thickness of the lithosphere is thus considered to be the depth to the level which is associated with the transition between brittle and viscous behaviour. The lithosphere can be divided into oceanic and continental lithosphere. Oceanic lithosphere is associated with oceanic crust and exists in the ocean basins. Continental lithosphere is associated with continental crust and underlies the continents and continental shelves. Oceanic lithosphere is denser than continental lithosphere and contains igneous rock rich in magnesium and iron. Young oceanic lithosphere found at mid ocean ridges is no thicker than the crust but oceanic lithosphere thickens as it ages and moves away from the mid ocean ridge. The oldest oceanic lithosphere is typically about one forty km thick. This thickening occurs by conductive cooling which converts hot asthenosphere into lithospheric mantle and causes the oceanic lithosphere to become increasingly thick and dense with age. In fact oceanic lithosphere is thermal boundary layer for the convection in the mantle. The crust is distinguished from the upper mantle by the change in chemical composition that takes place at the Moho discontinuity. The Moho marks the transition in composition between the rocky outer crust and the more plastic mantle of Earth. The oldest parts of continental lithosphere underlie cratons and the mantle lithosphere there is thicker and less dense than typical. The relatively low density of such mantle roots of cratons helps to stabilize these regions. Craton is a large stable block of crust that forms the nucleus of a continent. A subduction zone is the place where two lithospheric plates come together riding over one another. Because of its relatively low density continental lithosphere that arrives at",
+            2: "Type CPCT English Set 2 matter here",
+            3: "Type CPCT English Set 3 matter here",
+            4: "Type CPCT English Set 4 matter here",
+            5: "Type CPCT English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            cpctEnglishTexts[i] = `Type CPCT English Set ${i} matter here`;
+        }
+
+        // =========================================================================
+        // 3. MPHC AG3 HINDI (SET 1 - SET 20)
+        // =========================================================================
+        let mphcAg3HindiTexts = {
+            1: "यहाँ MPHC AG3 Hindi Set 1 का मैटर लिखें",
+            2: "यहाँ MPHC AG3 Hindi Set 2 का मैटर लिखें",
+            3: "यहाँ MPHC AG3 Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ MPHC AG3 Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ MPHC AG3 Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcAg3HindiTexts[i] = `यहाँ MPHC AG3 Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        // =========================================================================
+        // 4. MPHC AG3 ENGLISH (SET 1 - SET 20)
+        // =========================================================================
+        let mphcAg3EnglishTexts = {
+            1: "Type MPHC AG3 English Set 1 matter here",
+            2: "Type MPHC AG3 English Set 2 matter here",
+            3: "Type MPHC AG3 English Set 3 matter here",
+            4: "Type MPHC AG3 English Set 4 matter here",
+            5: "Type MPHC AG3 English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcAg3EnglishTexts[i] = `Type MPHC AG3 English Set ${i} matter here`;
+        }
+
+        // =========================================================================
+        // 5. MPHC JJA HINDI (SET 1 - SET 20)
+        // =========================================================================
+        let mphcJjaHindiTexts = {
+            1: "यहाँ MPHC JJA Hindi Set 1 का मैटर लिखें",
+            2: "यहाँ MPHC JJA Hindi Set 2 का मैटर लिखें",
+            3: "यहाँ MPHC JJA Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ MPHC JJA Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ MPHC JJA Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcJjaHindiTexts[i] = `यहाँ MPHC JJA Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        // =========================================================================
+        // 6. MPHC JJA ENGLISH (SET 1 - SET 20)
+        // =========================================================================
+        let mphcJjaEnglishTexts = {
+            1: "Type MPHC JJA English Set 1 matter here",
+            2: "Type MPHC JJA English Set 2 matter here",
+            3: "Type MPHC JJA English Set 3 matter here",
+            4: "Type MPHC JJA English Set 4 matter here",
+            5: "Type MPHC JJA English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcJjaEnglishTexts[i] = `Type MPHC JJA English Set ${i} matter here`;
+        }
+
+        let passageStore = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+
+        for (let i = 1; i <= 20; i++) {
+            passageStore[1].push({ id: 1000 + i, title: `CPCT Hindi - Set ${i}`, text: (cpctHindiTexts[i] || "").trim() });
+            passageStore[2].push({ id: 2000 + i, title: `CPCT English - Set ${i}`, text: (cpctEnglishTexts[i] || "").trim() });
+            passageStore[3].push({ id: 3000 + i, title: `MPHC AG3 Hindi - Set ${i}`, text: (mphcAg3HindiTexts[i] || "").trim() });
+            passageStore[4].push({ id: 4000 + i, title: `MPHC AG3 English - Set ${i}`, text: (mphcAg3EnglishTexts[i] || "").trim() });
+            passageStore[5].push({ id: 5000 + i, title: `MPHC JJA Hindi - Set ${i}`, text: (mphcJjaHindiTexts[i] || "").trim() });
+            passageStore[6].push({ id: 6000 + i, title: `MPHC JJA English - Set ${i}`, text: (mphcJjaEnglishTexts[i] || "").trim() });
+        }
+
+        let generatedKeys = {};
+
+        function normalizeMobile(mob) {
+            return (mob || "").replace(/\D/g, "").slice(-10);
+        }
+
+        function applyAdminButtonVisibility() {
+            const params = new URLSearchParams(window.location.search);
+            const showAdminBtn = params.get("admin") === "1";
+            const btn = document.getElementById("adminPanelBtn");
+            if (btn) {
+                btn.style.display = showAdminBtn ? "inline-block" : "none";
+            }
+        }
+
+        function loadStoredKeys() {
+            try {
+                let raw = localStorage.getItem(STORAGE_KEYS_DB);
+                if (raw) {
+                    let parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        generatedKeys = parsed;
+                    }
+                }
+            } catch (e) {
+                generatedKeys = {};
+            }
+        }
+
+        function saveStoredKeys() {
+            try {
+                localStorage.setItem(STORAGE_KEYS_DB, JSON.stringify(generatedKeys));
+            } catch (e) {}
+        }
+
+        async function syncKeysFromCloud() {
+            if (!isCloudReady || !db) return;
+            try {
+                const snap = await db.collection("student_keys").get();
+                let cloudMap = {};
+                snap.forEach(doc => {
+                    cloudMap[doc.id] = doc.data();
+                });
+                generatedKeys = Object.assign({}, generatedKeys, cloudMap);
+                saveStoredKeys();
+            } catch (e) {
+                console.warn("Cloud fetch failed:", e);
+            }
+        }
+
+        function updateNavbarSessionUI() {
+            const studentBadge = document.getElementById("studentInfoBadge");
+            const loginBtn = document.getElementById("studentLoginBtn");
+            const logoutBtn = document.getElementById("studentLogoutBtn");
+            const planBadge = document.getElementById("activePlanBadge");
+
+            if (currentStudent && currentStudent.mobile) {
+                studentBadge.style.display = "inline-block";
+                studentBadge.innerText = `👤 ${currentStudent.name} (${currentStudent.mobile})`;
+                loginBtn.style.display = "none";
+                logoutBtn.style.display = "inline-block";
+            } else {
+                studentBadge.style.display = "none";
+                loginBtn.style.display = "inline-block";
+                logoutBtn.style.display = "none";
+            }
+
+            if (isProActive) {
+                planBadge.className = "badge bg-warning";
+                planBadge.innerHTML = `Plan: Pro Active (${selectedPlanName})`;
+            } else {
+                planBadge.className = "badge bg-success";
+                planBadge.innerHTML = "Plan: Free Mode (Max 2 Min)";
+            }
+        }
+
+        function saveStudentSession() {
+            try {
+                localStorage.setItem(STORAGE_STUDENT_SESSION, JSON.stringify({
+                    student: currentStudent,
+                    isProActive: isProActive,
+                    proExpiryTimestamp: proExpiryTimestamp,
+                    selectedPlanName: selectedPlanName,
+                    selectedPlanDays: selectedPlanDays
+                }));
+            } catch (e) {}
+        }
+
+        async function restoreStudentSession() {
+            try {
+                let raw = localStorage.getItem(STORAGE_STUDENT_SESSION);
+                if (!raw) return;
+                let data = JSON.parse(raw);
+                if (!data) return;
+
+                currentStudent = data.student || null;
+                if (data.isProActive && data.proExpiryTimestamp && Date.now() <= data.proExpiryTimestamp) {
+                    isProActive = true;
+                    proExpiryTimestamp = data.proExpiryTimestamp;
+                    selectedPlanName = data.selectedPlanName || "Pro Plan";
+                    selectedPlanDays = data.selectedPlanDays || 30;
+                }
+                updateNavbarSessionUI();
+
+                if (currentStudent && currentStudent.mobile) {
+                    await checkAndApplyProByMobile(currentStudent.mobile, currentStudent.name, true);
+                }
+            } catch (e) {}
+        }
+
+        async function checkAndApplyProByMobile(mobile, name, silent = false) {
+            let cleanMobile = normalizeMobile(mobile);
+            let matchedRecord = null;
+
+            if (isCloudReady && db) {
+                try {
+                    const qSnap = await db.collection("student_keys")
+                        .where("mobile", "==", cleanMobile)
+                        .get();
+                    qSnap.forEach(doc => {
+                        let rec = doc.data();
+                        if (rec && rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
+                                matchedRecord = rec;
+                            }
+                        }
+                    });
+                } catch (e) {
+                    console.warn("Cloud lookup error:", e);
+                }
+            }
+
+            if (!matchedRecord) {
+                Object.values(generatedKeys).forEach(rec => {
+                    if (rec && normalizeMobile(rec.mobile) === cleanMobile) {
+                        if (rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
+                                matchedRecord = rec;
+                            }
+                        }
+                    }
+                });
+            }
+
+            currentStudent = {
+                name: (name || (matchedRecord && matchedRecord.name) || "Student").trim(),
+                mobile: cleanMobile
+            };
+
+            if (matchedRecord) {
+                isProActive = true;
+                proExpiryTimestamp = matchedRecord.expiryTimestamp;
+                selectedPlanName = matchedRecord.label;
+                selectedPlanDays = matchedRecord.days;
+                saveStudentSession();
+                updateNavbarSessionUI();
+
+                if (!silent) {
+                    let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
+                    alert(`Welcome ${currentStudent.name}!\nYour Pro Plan (${selectedPlanName}) has been activated automatically.\nRemaining validity: approx. ${daysLeft} days.`);
+                }
+                return true;
+            } else {
+                isProActive = false;
+                proExpiryTimestamp = null;
+                saveStudentSession();
+                updateNavbarSessionUI();
+                if (!silent) {
+                    alert(`Signed in as ${currentStudent.name} (${cleanMobile}).\nNo active Pro subscription found for this mobile number. Free Mode (Max 2 Min) is active.`);
+                }
+                return false;
+            }
+        }
+
+        async function loginStudent() {
+            let name = document.getElementById("loginNameInput").value.trim();
+            let mobile = normalizeMobile(document.getElementById("loginMobileInput").value);
+
+            if (!name) {
+                alert("Please enter your full name.");
+                return;
+            }
+            if (mobile.length !== 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            let btn = document.getElementById("loginSubmitBtn");
+            btn.disabled = true;
+            btn.innerText = "Checking Plan...";
+
+            await checkAndApplyProByMobile(mobile, name, false);
+
+            btn.disabled = false;
+            btn.innerText = "Sign In & Check Plan";
+            closeModal("loginModal");
+        }
+
+        function logoutStudent() {
+            currentStudent = null;
+            isProActive = false;
+            proExpiryTimestamp = null;
+            try {
+                localStorage.removeItem(STORAGE_STUDENT_SESSION);
+            } catch (e) {}
+            updateNavbarSessionUI();
+            handleTimerSelectionChange();
+            alert("You have been signed out.");
+        }
+
+        function openModal(id) { 
+            document.getElementById(id).style.display = 'block'; 
+            if (id === 'upgradeModal') switchPlanCategory('cpct');
+            if (id === 'loginModal') {
+                document.getElementById("loginNameInput").value = "";
+                document.getElementById("loginMobileInput").value = "";
+            }
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My_Notes 247 - CPCT, MPHC AG3 & JJA Edition</title>
+    <style>
+        body { background-color: #eef2f5; font-family: Arial, sans-serif; user-select: none; padding: 10px; margin: 0; }
+        
+        .navbar { background-color: #212529; color: white; padding: 10px 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .navbar-brand { font-weight: bold; font-size: 1.2rem; color: #ffc107; text-decoration: none; }
+        .nav-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        
+        .nav-tabs { display: flex; background: #fff; padding: 5px; list-style: none; overflow-x: auto; gap: 6px; margin: 10px 0 0 0; border-radius: 6px 6px 0 0; border-bottom: 2px solid #dee2e6; }
+        .nav-link { background: #f8f9fa; border: 1px solid #ced4da; padding: 7px 14px; cursor: pointer; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+        .nav-link.active { background: #0d6efd; color: white; border-color: #0d6efd; }
+
+        .font-mangal { font-family: "Mangal", "Nirmala UI", Arial, sans-serif; font-size: 1.45rem; line-height: 2.4rem; }
+        .font-english { font-family: "Courier New", Courier, monospace; font-size: 1.3rem; line-height: 2.2rem; }
+
+        .typing-box { padding: 15px; border-radius: 8px; min-height: 135px; max-height: 180px; overflow-y: auto; background: #ffffff; border: 2px solid #ced4da; white-space: pre-wrap; word-break: break-word; }
+        .user-textarea { width: 100%; height: 125px; padding: 15px; border-radius: 8px; border: 2px solid #0d6efd; background: #ffffff; resize: none; outline: none; box-sizing: border-box; }
+
+        .stat-card { background: #f8f9fa; border-radius: 8px; padding: 8px; text-align: center; border: 1px solid #e9ecef; }
+        .stat-val { font-size: 1.3rem; font-weight: 700; color: #0d6efd; }
+        .stat-lbl { font-size: 0.7rem; color: #6c757d; text-transform: uppercase; font-weight: 600; }
+        
+        .container-fluid { background: #fff; padding: 15px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+        .col-md-3 { flex: 1; min-width: 200px; }
+        .col-md-2 { flex: 1; min-width: 140px; }
+        .col-md-4 { flex: 1; min-width: 180px; }
+        .col-md-6 { flex: 1; min-width: 240px; }
+        .col-md-12 { width: 100%; }
+        
+        .form-label { font-weight: bold; font-size: 0.85rem; display: block; margin-bottom: 4px; color: #495057; }
+        .form-select, .form-control { width: 100%; padding: 6px 10px; font-size: 0.9rem; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        
+        .btn { padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border-radius: 4px; cursor: pointer; border: none; }
+        .btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+        .btn-success { background: #198754; color: white; }
+        .btn-warning { background: #ffc107; color: #000; }
+        .btn-info { background: #0dcaf0; color: #000; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-primary { background: #0d6efd; color: white; }
+        .btn-dark { background: #495057; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        
+        .plan-tab-btn { background: #f8f9fa; color: #333; border: 1px solid #ced4da; padding: 6px 12px; font-weight: 600; border-radius: 4px; cursor: pointer; }
+        .plan-tab-btn.active-plan-tab { background: #0d6efd; color: white; border-color: #0d6efd; }
+        
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .bg-success { background: #198754; color: white; }
+        .bg-warning { background: #ffc107; color: #000; }
+        .bg-info { background: #0dcaf0; color: #000; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; overflow-y: auto; }
+        .modal-dialog { background: #fff; width: 90%; max-width: 780px; margin: 30px auto; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .modal-header { background: #212529; color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 20px; }
+        .btn-close { background: transparent; color: white; border: none; font-size: 1.2rem; cursor: pointer; }
+
+        .pricing-card { border: 2px solid #dee2e6; border-radius: 8px; padding: 10px; text-align: center; background: #fff; cursor: pointer; height: 100%; }
+        .pricing-card:hover { border-color: #0d6efd; }
+        .pricing-card.selected { border-color: #198754; background: #f4fbf7; }
+
+        .key-box { background: #f8f9fa; border: 1px solid #ced4da; border-radius: 6px; padding: 12px; margin-top: 10px; }
+        .key-list { max-height: 220px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px; background: #fff; font-size: 0.85rem; }
+        .key-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #f1f3f5; gap: 8px; }
+        .key-item:last-child { border-bottom: none; }
+        
+        .char-correct { color: #198754; background-color: #d1e7dd; font-weight: bold; }
+        .char-incorrect { color: #dc3545; background-color: #f8d7da; text-decoration: underline; font-weight: bold; }
+        .char-current { background-color: #cfe2ff; border-left: 2px solid #0d6efd; color: #000; }
+        .char-pending { color: #6c757d; }
+
+        .cloud-status { font-size: 0.78rem; padding: 4px 8px; border-radius: 4px; background: #e9ecef; color: #495057; display: inline-block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a class="navbar-brand" href="#">⌨ My_Notes 247 (CPCT, MPHC AG3 & JJA Edition)</a>
+        <div class="nav-buttons">
+            <span id="studentInfoBadge" class="badge bg-info" style="display: none;"></span>
+            <span id="activePlanBadge" class="badge bg-success">Plan: Free Mode (Max 2 Min)</span>
+            <button id="studentLoginBtn" class="btn btn-primary btn-sm" onclick="openModal('loginModal')">Student Login</button>
+            <button id="studentLogoutBtn" class="btn btn-secondary btn-sm" style="display: none;" onclick="logoutStudent()">Logout</button>
+            <button class="btn btn-info btn-sm" onclick="openMyPlansModal()">My Plans</button>
+            <button class="btn btn-warning btn-sm" onclick="openModal('upgradeModal')">Buy Pro</button>
+            <button id="adminPanelBtn" class="btn btn-dark btn-sm" style="display: none;" onclick="openAdminModal()">Admin Panel</button>
+        </div>
+    </div>
+
+    <ul class="nav-tabs" id="examTabs">
+        <li><button class="nav-link active" onclick="switchCategory(1)">1. CPCT Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(2)">2. CPCT English (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(3)">3. MPHC AG3 Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(4)">4. MPHC AG3 English (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(5)">5. MPHC JJA Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(6)">6. MPHC JJA English (20 Sets)</button></li>
+    </ul>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="form-label">Select Passage:</label>
+                <select id="passageSelect" class="form-select" onchange="loadSelectedPassage()"></select>
+            </div>
+            <div class="col-md-3" id="fontSelectCol">
+                <label class="form-label">Mangal Hindi Layout:</label>
+                <select id="fontSelect" class="form-select" onchange="applySelectedFont()">
+                    <option value="remington">Mangal (Remington Gail)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Duration (1-30 Min):</label>
+                <select id="timerSelect" class="form-select" onchange="handleTimerSelectionChange()">
+                    <option value="1">1 Minute</option>
+                    <option value="2" selected>2 Minutes (Free Max)</option>
+                    <option value="3">3 Minutes (Pro)</option>
+                    <option value="5">5 Minutes (Pro)</option>
+                    <option value="10">10 Minutes (Pro)</option>
+                    <option value="15">15 Minutes (Pro)</option>
+                    <option value="20">20 Minutes (Pro)</option>
+                    <option value="30">30 Minutes (Pro)</option>
+                </select>
+            </div>
+            <div class="col-md-2" style="padding-top: 22px;">
+                <div style="display: flex; gap: 10px; font-size: 0.85rem; font-weight: bold;">
+                    <label><input type="checkbox" id="toggleHighlight" checked onchange="renderReferenceText(document.getElementById('userInput').value)"> Highlight</label>
+                    <label><input type="checkbox" id="toggleBackspace" checked> Backspace</label>
+                </div>
+            </div>
+            <div class="col-md-2" style="padding-top: 20px; display: flex; gap: 5px;">
+                <button class="btn btn-danger" style="width: 100%;" onclick="resetTest()">Reset</button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span style="font-weight: bold; font-size: 0.85rem; color: #6c757d;">Reference Passage</span>
+                <span id="examRuleInfo" class="badge bg-success">Offline Mode Active</span>
+            </div>
+            <div id="referenceBox" class="typing-box font-mangal">Select passage and start typing.</div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <textarea id="userInput" class="user-textarea font-mangal" placeholder="यहाँ लिखना प्रारंभ करें..." oninput="handleTypingInput()" onkeydown="handleKeyDown(event)" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+
+        <div class="row" id="statsContainerRow">
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="timeDisp">2:00</div><div class="stat-lbl">Time Left</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="wpmDisp">0</div><div class="stat-lbl">Gross WPM</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="netWpmDisp">0</div><div class="stat-lbl">Net WPM</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="accuracyDisp">100%</div><div class="stat-lbl">Accuracy</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="backspaceDisp" style="color: #dc3545;">0</div><div class="stat-lbl">Backspaces</div></div></div>
+            <div class="col-md-2" id="marksCardCol"><div class="stat-card"><div class="stat-val" id="marksDisp" style="color: #0d6efd;">50.0</div><div class="stat-lbl">MPHC Marks</div></div></div>
+        </div>
+    </div>
+
+    <!-- Student Login Modal (Name + Mobile No -> Auto Pro Activation) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-dialog" style="max-width: 440px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Student Sign In</h5>
+                <button class="btn-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.88rem; color: #555; margin-top: 0;">Enter your full name and registered mobile number to check and activate your Pro subscription automatically.</p>
+                <div style="margin-bottom: 12px;">
+                    <label class="form-label">Full Name:</label>
+                    <input type="text" id="loginNameInput" class="form-control" placeholder="Enter your full name">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label class="form-label">Mobile Number (10 Digits):</label>
+                    <input type="tel" id="loginMobileInput" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number">
+                </div>
+                <button id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 9px;" onclick="loginStudent()">Sign In &amp; Check Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-dialog" style="max-width: 860px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Admin Panel - Student Pro Activation &amp; Key Manager</h5>
+                <button class="btn-close" onclick="closeModal('adminModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="adminLoginBox" style="text-align: center; padding: 10px 0;">
+                    <p style="font-size: 0.9rem; color: #495057; margin-top: 0;">Enter Admin PIN to unlock the panel:</p>
+                    <div style="display: flex; gap: 8px; max-width: 340px; margin: 0 auto;">
+                        <input type="password" id="adminPinInput" class="form-control" placeholder="Enter Admin PIN">
+                        <button class="btn btn-primary" onclick="verifyAdminPin()">Unlock</button>
+                    </div>
+                </div>
+
+                <div id="adminDashboardBox" style="display: none;">
+                    <div id="cloudStatusBanner" class="cloud-status">Database Status: Checking...</div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Student Full Name:</label>
+                            <input type="text" id="adminStudentNameInput" class="form-control" placeholder="Enter student full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Student Mobile Number (10 Digits):</label>
+                            <input type="tel" id="adminStudentMobileInput" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Select Exam / Plan Category:</label>
+                            <select id="adminExamSelect" class="form-select">
+                                <option value="CPCT">CPCT (Hindi + English)</option>
+                                <option value="MPHC_AG3">MP High Court AG3 (Hindi + English)</option>
+                                <option value="MPHC_JJA">MP High Court JJA (Hindi + English)</option>
+                                <option value="MPHC_ALL">MP High Court All (AG3 + JJA)</option>
+                                <option value="COMBO">CPCT + MP High Court Combo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Select Plan Validity:</label>
+                            <select id="adminPlanSelect" class="form-select">
+                                <option value="30|1 Month">1 Month (30 Days)</option>
+                                <option value="60|2 Months" selected>2 Months (60 Days)</option>
+                                <option value="90|3 Months">3 Months (90 Days)</option>
+                                <option value="180|6 Months">6 Months (180 Days)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="adminGenerateBtn" class="btn btn-success" style="width: 100%; padding: 9px;" onclick="generateUniqueKey()">Generate Key &amp; Link to Student Mobile</button>
+
+                    <div class="key-box">
+                        <label class="form-label">Generated Unique Key:</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="generatedKeyOutput" class="form-control" readonly placeholder="Click Generate to create &amp; link key" style="font-weight: bold; background: #fff;">
+                            <button class="btn btn-primary" onclick="copyGeneratedKey()">Copy Key</button>
+                        </div>
+                        <small id="generatedKeyMeta" style="color: #198754; font-weight: 600; display: block; margin-top: 6px;"></small>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                            <label class="form-label" style="margin:0;">Registered Students &amp; Keys (<span id="keysCountBadge">0</span>):</label>
+                            <div style="display: flex; gap: 6px;">
+                                <input type="text" id="adminSearchInput" class="form-control" style="width: 190px; padding: 3px 8px; font-size: 0.8rem;" placeholder="Search name or mobile..." oninput="renderGeneratedKeysList()">
+                                <button class="btn btn-sm btn-danger" onclick="deleteAllGeneratedKeys()">Delete All</button>
+                            </div>
+                        </div>
+                        <div id="adminKeysList" class="key-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 style="margin:0;">Typing Performance Result</h5>
+                <button class="btn-close" onclick="closeModal('resultModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TOTAL WORDS</small><br><strong id="resTotalWords" style="font-size:1.2rem;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>CORRECT</small><br><strong id="resCorrectWords" style="font-size:1.2rem; color:#198754;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>INCORRECT</small><br><strong id="resIncorrectWords" style="font-size:1.2rem; color:#dc3545;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>BACKSPACES</small><br><strong id="resBackspaces" style="font-size:1.2rem; color:#dc3545;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>GROSS SPEED</small><br><strong id="resGrossWpm" style="font-size:1.2rem; color:#0d6efd;">0 WPM</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>NET SPEED</small><br><strong id="resNetWpm" style="font-size:1.2rem; color:#198754;">0 WPM</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>ACCURACY</small><br><strong id="resAccuracy" style="font-size:1.2rem; color:#0dcaf0;">100%</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TIME TAKEN</small><br><strong id="resTimeTaken" style="font-size:1.2rem;">00:00</strong></div></div>
+                    <div class="col-md-12" id="resMarksBox"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>MPHC MARKS OBTAINED (Out of 50)</small><br><strong id="resMarks" style="font-size:1.5rem; color:#ffc107;">50.0 / 50</strong></div></div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; padding: 10px;" onclick="closeModal('resultModal'); resetTest();">Take Test Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Pro Modal -->
+    <div id="upgradeModal" class="modal">
+        <div class="modal-dialog" style="max-width: 800px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Pro Subscription Plans (CPCT, MPHC AG3 &amp; JJA)</h5>
+                <button class="btn-close" onclick="closeModal('upgradeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; gap: 5px; margin-bottom: 15px; justify-content: center; flex-wrap: wrap;" id="planTabNav">
+                    <button class="plan-tab-btn active-plan-tab" id="tabBtnCpct" onclick="switchPlanCategory('cpct')">CPCT Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnAg3" onclick="switchPlanCategory('ag3')">MPHC AG3 Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnJja" onclick="switchPlanCategory('jja')">MPHC JJA Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnCombo" onclick="switchPlanCategory('combo')">CPCT + MPHC Combo</button>
+                </div>
+
+                <div id="planCatCpct" class="row">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card selected" onclick="selectPlan('CPCT 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatAg3" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatJja" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatCombo" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 1 Month', 30, 149, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹149</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 2 Months', 60, 249, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹249</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 3 Months', 90, 349, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹349</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 6 Months', 180, 599, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹599</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div style="background: #fff8e6; border: 1px solid #ffc107; padding: 10px 14px; border-radius: 8px; text-align: center; margin-top: 14px; font-size: 0.88rem; color: #212529;">
+                    <strong>Support / Contact No.:</strong> <span id="proSupportContact">+91-8103776189</span> &nbsp;|&nbsp; Share your <strong>Full Name &amp; Mobile No.</strong> after payment, then use <strong>Student Login</strong> to activate your Pro Plan automatically.
+                </div>
+
+                <div style="background: #e8f8f0; border: 2px dashed #198754; padding: 15px; border-radius: 8px; text-align: center; margin-top: 12px;">
+                    <h5 style="color: #198754; margin-top:0;">Manual Activation Key (Optional)</h5>
+                    <p style="font-size: 0.85rem; color: #555;">Selected Plan: <strong id="selectedPlanNameText">CPCT 2 Months (₹149)</strong>. Enter an activation key below if you have one.</p>
+                    <input type="text" id="activationKeyInput" class="form-control" placeholder="Enter Unique Activation Key" style="margin-bottom: 10px; text-align: center; font-weight: bold;">
+                    <button class="btn btn-success" style="width: 100%;" onclick="activateProLicense()">Activate Plan Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Plans Modal -->
+    <div id="myPlansModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 style="margin:0;">My Subscription Status</h5>
+                <button class="btn-close" onclick="closeModal('myPlansModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <h4 id="modalPlanStatus" style="color: #6c757d;">Free Mode Active</h4>
+                <p id="modalPlanDesc" style="color: #555; font-size: 0.9rem;">Duration restricted to max 2 minutes in Free mode. Upgrade to Pro for 1 to 30 mins tests.</p>
+                <button class="btn btn-warning" style="width: 100%;" onclick="closeModal('myPlansModal'); openModal('upgradeModal');">Upgrade to Pro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat v9) for Cloud Sync across Admin & Student Devices -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // =========================================================================
+        // FIREBASE CONFIG (Paste your Firebase Project Config here)
+        // Without config, the app runs in Local Browser Mode.
+        // =========================================================================
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let db = null;
+        let isCloudReady = false;
+
+        function initFirebaseCloud() {
+            try {
+                if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined") {
+                    firebase.initializeApp(FIREBASE_CONFIG);
+                    db = firebase.firestore();
+                    isCloudReady = true;
+                }
+            } catch (e) {
+                console.warn("Firebase init skipped:", e);
+                isCloudReady = false;
+            }
+            updateCloudStatusUI();
+        }
+
+        function updateCloudStatusUI() {
+            const banner = document.getElementById("cloudStatusBanner");
+            if (!banner) return;
+            if (isCloudReady) {
+                banner.style.background = "#d1e7dd";
+                banner.style.color = "#0f5132";
+                banner.innerHTML = "<strong>Cloud Sync Active:</strong> Keys generated in Admin are stored online and auto-activate when the student signs in.";
+            } else {
+                banner.style.background = "#fff3cd";
+                banner.style.color = "#664d03";
+                banner.innerHTML = "<strong>Local Mode Active:</strong> Keys are currently stored in this browser only. Add <code>FIREBASE_CONFIG</code> to enable cross-device auto-activation.";
+            }
+        }
+
+        const ADMIN_PIN = "475661";
+        const STORAGE_KEYS_DB = "mynotes247_generated_keys_v2";
+        const STORAGE_STUDENT_SESSION = "mynotes247_student_session_v2";
+
+        let currentCategory = 1, timerInterval = null, timeLeft = 120, totalSelectedTime = 120, isTestRunning = false, backspaceCount = 0;
+        let testStartTime = null;
+        let originalPassageText = "";
+        let pendingChhotiIMatra = false;
+        
+        let isProActive = false;
+        let proExpiryTimestamp = null;
+        let selectedPlanName = "CPCT 2 Months";
+        let selectedPlanDays = 60;
+        let currentStudent = null;
+
+        const remingtonGailMap = {
+            '`': '़', '1': '१', '2': '२', '3': '३', '4': '४', '5': '५', '6': '६', '7': '७', '8': '८', '9': '९', '0': '०', '-': '-', '=': 'ृ',
+            'q': 'ु', 'w': 'ू', 'e': 'म', 'r': 'त', 't': 'ज', 'y': 'ल', 'u': 'न', 'i': 'प', 'o': 'व', 'p': 'च', '[': 'ख्', ']': ',', '\\': '?',
+            'a': 'ो', 's': 'े', 'd': 'क', 'f': 'ि', 'g': 'ह', 'h': 'ी', 'j': 'र', 'k': 'ा', 'l': 'स', ';': 'य', '\'': 'श्',
+            'z': '्र', 'x': 'ग', 'c': 'ब', 'v': 'अ', 'b': 'इ', 'n': 'द', 'm': 'उ', ',': 'ए', '.': 'ण्', '/': 'ध्',
+            'Q': 'फ', 'W': 'ॅ', 'E': 'म्', 'R': 'त्', 'T': 'ज्', 'Y': 'ल्', 'U': 'न्', 'I': 'प्', 'O': 'व्', 'P': 'च्', '{': 'क्ष्', '}': 'द्व', '|': '।',
+            'A': 'ा', 'S': 'ै', 'D': 'क्', 'F': 'थ्', 'G': 'ळ', 'H': 'भ्', 'J': 'श्र', 'K': 'ज्ञ', 'L': 'स्', ':': 'रू', '"': 'ष्',
+            'Z': 'र्', 'X': 'ग्', 'C': 'ब्', 'V': 'ट', 'B': 'ठ', 'N': 'छ', 'M': 'ड', '<': 'ढ', '>': 'झ', '?': 'घ्'
+        };
+
+        // =========================================================================
+        // 1. CPCT HINDI (SET 1 - SET 20)
+        // =========================================================================
+        let cpctHindiTexts = {
+            1: "एक जमाव जो आरंभ में विधि अनुकूल हो, अपने सदस्‍यों के अनुवर्ती कार्य द्वारा विधि उत्‍पीड़न जमाव में संशोधित हो सकता है। धारा 141 भारतीय दण्‍ड संहिता के साथ संलग्‍न स्‍पष्‍टीकरण में यह उपबंध है कि 'कोई जमाव जो इकट्ठा होते समय विधि उत्‍पीड़न नहीं था'",
+            2: "क्‍या शुष्‍क वायुमण्‍डल में आर्द्रता उत्‍पन्‍न की जा सकती है, क्‍या सुखे आसमान से वर्षा हो सकती है, यह प्रश्‍न इस प्रकार ही है, जिस प्रकार कि यह पूछना कि, क्‍या कठोर प्रकृति कोमल बनाई जा सकती है। मोटेतौर से यह प्रतीत होता है कि आधार न हो तो परिणाम कैसे उत्‍पन्‍न हो सकता है, पर वात यह है नही प्रकृति के अन्‍तराल का गहन अध्‍ययन करें तो प्रतीत होगा कि सर्वत्र बीज रूप से सभी पदार्थ और सभी परिस्थितियां मौजूद है। किसी वस्‍तु का कहीं पूर्णतया अभाव नहीं। बीज रूप से हर वस्‍तु हर जगह विद्यमान है। जो नही है, उसे भी प्रयत्‍न करने पर उगाया जा सकता है। कृत्रिम वर्षा के प्रयोग अब अधिक सफल होते जा रहे है और जहां बादल नही है, वहां बादल लाने तथा जिन बादलों में पानी नही है, उनमें बरसने वाली घटा उत्‍पन्‍न करना अब सत्‍य और प्रत्यक्ष होता जा रहा है। सोडियम क्लोराइड भरे गुब्‍बारे आकाश में उडाते है, वे एक निश्चित ऊंचाई पर जाकर अपने आप फट जाते है और वह नमक उस क्षेत्र में उडने वाले बादलों पर छिडक जाता है और वर्षा होने लगती है। कृत्रिम वर्षा की दूसरी विधि है, रासायनिक पदार्थ के संयोग से कृत्रिम बादल बनाना। हवा में जो नमी होती है, उसे एक जगह एकत्रित करने वाले रसायन यदि बिखेर दिये जायें तो समुद्र से उठने वाले मानसून की प्रतीक्षा न करनी पडेगी, स्‍थानीय वायु में भरा हुआ जल अंश ही सघन होकर बादलों के रूप में प्रकट होगा। कार्बन डाई ऑक्‍साइड को घनीभूत करके सूखी बर्फ की तरह जमा लिया जाता है और उसका बुरादा बादलों पर छिडका जाता है, इससे वे वर्षा करने की स्थिति में आ जाते है। सिल्वर ऑक्‍साइड का धुंआ छोडने से भी यही प्रयोजन पूरा हो सकता है। छोटे जल कणों को परस्‍पर एकत्रित होकर बडे जल कणों का रूप बना लेने और बूंद बनकर बरसने लगने की पृष्‍ठभूमि उपरोक्‍त रसायनों से बनाई जा सकती है। एक प्रयोग यह है कि जलता हुआ तेल आकाश में छोडकर उस धुंए से बादलों को आकर्षित किया जाये। यह प्रयोग अमेरिका में पूर्ण सफल रहा है। यज्ञ से वर्षा होने की बात भी इसी आधार पर साबित होती है। प्राचीन भारत के विज्ञानी इस रहस्‍य से परिचित थे। इसलिए उन्‍होंने धार्मिक और आध्‍यात्मिक प्रयोजन के साथ साथ उपयुक्‍त वर्षा कराने वाली प्रक्रिया का यज्ञ रूप में विकास किया। कृत्रिम वर्षा का शोधकार्य भारत में भी चल रहा है। कौंसिल आफ सांइटीफिक एण्‍ड इण्‍डस्टियल रिसर्च ने इसके लिए एक विशेष व्‍यवस्‍था की है। उसका नाम है, रेन एण्‍ड क्‍लाइड रिसर्च यूनिट। अन्‍य देशों में भी इस प्रकार के प्रयोग चल रहे है कि वर्षा कराने या रोकने का अधिकार अकेले इन्द्र देवता के हाथों में ही न रहे, वरना मनुष्‍य भी उसका अधिकारी, हिस्‍सेदार बन जाये। मनुष्‍य की प्रकृति जन्‍मजात होती है और वह बदली नहीं जा सकती। समाज की परिस्थितियां युग का परिपाक है, हम उसमें क्‍या कर सकते है, यह दोनों ही विचार निरर्थक और निराशावादी है। कृत्रिम वर्षा के सफल प्रयोगों पर दृष्टिपात करें तो यह आशा सहज ही वैध सकती है कि मानवी प्रकृति और समाज की परिस्थितियों को अभीष्‍ट दिशा में मोडा मरोडा नही जा सकता।",
+            3: "यहाँ CPCT Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ CPCT Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ CPCT Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            cpctHindiTexts[i] = `यहाँ CPCT Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        // =========================================================================
+        // 2. CPCT ENGLISH (SET 1 - SET 20)
+        // =========================================================================
+        let cpctEnglishTexts = {
+            1: "Lithosphere is the rigid outermost shell of a terrestrial type planet or natural satellite. It is composed of the crust and the portion of the upper mantle that behaves elastically on time scales of thousands of years or greater. The crust and upper mantle are distinguished on the basis of chemistry and mineralogy. Lithosphere includes the crust and the uppermost mantle which constitutes the hard and rigid outer layer of the Earth. The lithosphere is subdivided into tectonic plates. The lithosphere is underlain by the asthenosphere which is the hotter and deeper part of the upper mantle. The boundary between lithosphere and asthenosphere is defined by a difference in response to stress. The lithosphere remains rigid for long periods of geologic time in which it deforms elastically and through brittle failure while the asthenosphere deforms viscously and accommodates strain through plastic deformation. The thickness of the lithosphere is thus considered to be the depth to the level which is associated with the transition between brittle and viscous behaviour. The lithosphere can be divided into oceanic and continental lithosphere. Oceanic lithosphere is associated with oceanic crust and exists in the ocean basins. Continental lithosphere is associated with continental crust and underlies the continents and continental shelves. Oceanic lithosphere is denser than continental lithosphere and contains igneous rock rich in magnesium and iron. Young oceanic lithosphere found at mid ocean ridges is no thicker than the crust but oceanic lithosphere thickens as it ages and moves away from the mid ocean ridge. The oldest oceanic lithosphere is typically about one forty km thick. This thickening occurs by conductive cooling which converts hot asthenosphere into lithospheric mantle and causes the oceanic lithosphere to become increasingly thick and dense with age. In fact oceanic lithosphere is thermal boundary layer for the convection in the mantle. The crust is distinguished from the upper mantle by the change in chemical composition that takes place at the Moho discontinuity. The Moho marks the transition in composition between the rocky outer crust and the more plastic mantle of Earth. The oldest parts of continental lithosphere underlie cratons and the mantle lithosphere there is thicker and less dense than typical. The relatively low density of such mantle roots of cratons helps to stabilize these regions. Craton is a large stable block of crust that forms the nucleus of a continent. A subduction zone is the place where two lithospheric plates come together riding over one another. Because of its relatively low density continental lithosphere that arrives at",
+            2: "Type CPCT English Set 2 matter here",
+            3: "Type CPCT English Set 3 matter here",
+            4: "Type CPCT English Set 4 matter here",
+            5: "Type CPCT English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            cpctEnglishTexts[i] = `Type CPCT English Set ${i} matter here`;
+        }
+
+        // =========================================================================
+        // 3. MPHC AG3 HINDI (SET 1 - SET 20)
+        // =========================================================================
+        let mphcAg3HindiTexts = {
+            1: "यहाँ MPHC AG3 Hindi Set 1 का मैटर लिखें",
+            2: "यहाँ MPHC AG3 Hindi Set 2 का मैटर लिखें",
+            3: "यहाँ MPHC AG3 Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ MPHC AG3 Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ MPHC AG3 Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcAg3HindiTexts[i] = `यहाँ MPHC AG3 Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        // =========================================================================
+        // 4. MPHC AG3 ENGLISH (SET 1 - SET 20)
+        // =========================================================================
+        let mphcAg3EnglishTexts = {
+            1: "Type MPHC AG3 English Set 1 matter here",
+            2: "Type MPHC AG3 English Set 2 matter here",
+            3: "Type MPHC AG3 English Set 3 matter here",
+            4: "Type MPHC AG3 English Set 4 matter here",
+            5: "Type MPHC AG3 English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcAg3EnglishTexts[i] = `Type MPHC AG3 English Set ${i} matter here`;
+        }
+
+        // =========================================================================
+        // 5. MPHC JJA HINDI (SET 1 - SET 20)
+        // =========================================================================
+        let mphcJjaHindiTexts = {
+            1: "यहाँ MPHC JJA Hindi Set 1 का मैटर लिखें",
+            2: "यहाँ MPHC JJA Hindi Set 2 का मैटर लिखें",
+            3: "यहाँ MPHC JJA Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ MPHC JJA Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ MPHC JJA Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcJjaHindiTexts[i] = `यहाँ MPHC JJA Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        // =========================================================================
+        // 6. MPHC JJA ENGLISH (SET 1 - SET 20)
+        // =========================================================================
+        let mphcJjaEnglishTexts = {
+            1: "Type MPHC JJA English Set 1 matter here",
+            2: "Type MPHC JJA English Set 2 matter here",
+            3: "Type MPHC JJA English Set 3 matter here",
+            4: "Type MPHC JJA English Set 4 matter here",
+            5: "Type MPHC JJA English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            mphcJjaEnglishTexts[i] = `Type MPHC JJA English Set ${i} matter here`;
+        }
+
+        let passageStore = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+
+        for (let i = 1; i <= 20; i++) {
+            passageStore[1].push({ id: 1000 + i, title: `CPCT Hindi - Set ${i}`, text: (cpctHindiTexts[i] || "").trim() });
+            passageStore[2].push({ id: 2000 + i, title: `CPCT English - Set ${i}`, text: (cpctEnglishTexts[i] || "").trim() });
+            passageStore[3].push({ id: 3000 + i, title: `MPHC AG3 Hindi - Set ${i}`, text: (mphcAg3HindiTexts[i] || "").trim() });
+            passageStore[4].push({ id: 4000 + i, title: `MPHC AG3 English - Set ${i}`, text: (mphcAg3EnglishTexts[i] || "").trim() });
+            passageStore[5].push({ id: 5000 + i, title: `MPHC JJA Hindi - Set ${i}`, text: (mphcJjaHindiTexts[i] || "").trim() });
+            passageStore[6].push({ id: 6000 + i, title: `MPHC JJA English - Set ${i}`, text: (mphcJjaEnglishTexts[i] || "").trim() });
+        }
+
+        let generatedKeys = {};
+
+        function normalizeMobile(mob) {
+            return (mob || "").replace(/\D/g, "").slice(-10);
+        }
+
+        function applyAdminButtonVisibility() {
+            const params = new URLSearchParams(window.location.search);
+            const showAdminBtn = params.get("admin") === "1";
+            const btn = document.getElementById("adminPanelBtn");
+            if (btn) {
+                btn.style.display = showAdminBtn ? "inline-block" : "none";
+            }
+        }
+
+        function loadStoredKeys() {
+            try {
+                let raw = localStorage.getItem(STORAGE_KEYS_DB);
+                if (raw) {
+                    let parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        generatedKeys = parsed;
+                    }
+                }
+            } catch (e) {
+                generatedKeys = {};
+            }
+        }
+
+        function saveStoredKeys() {
+            try {
+                localStorage.setItem(STORAGE_KEYS_DB, JSON.stringify(generatedKeys));
+            } catch (e) {}
+        }
+
+        async function syncKeysFromCloud() {
+            if (!isCloudReady || !db) return;
+            try {
+                const snap = await db.collection("student_keys").get();
+                let cloudMap = {};
+                snap.forEach(doc => {
+                    cloudMap[doc.id] = doc.data();
+                });
+                generatedKeys = Object.assign({}, generatedKeys, cloudMap);
+                saveStoredKeys();
+            } catch (e) {
+                console.warn("Cloud fetch failed:", e);
+            }
+        }
+
+        function updateNavbarSessionUI() {
+            const studentBadge = document.getElementById("studentInfoBadge");
+            const loginBtn = document.getElementById("studentLoginBtn");
+            const logoutBtn = document.getElementById("studentLogoutBtn");
+            const planBadge = document.getElementById("activePlanBadge");
+
+            if (currentStudent && currentStudent.mobile) {
+                studentBadge.style.display = "inline-block";
+                studentBadge.innerText = `👤 ${currentStudent.name} (${currentStudent.mobile})`;
+                loginBtn.style.display = "none";
+                logoutBtn.style.display = "inline-block";
+            } else {
+                studentBadge.style.display = "none";
+                loginBtn.style.display = "inline-block";
+                logoutBtn.style.display = "none";
+            }
+
+            if (isProActive) {
+                planBadge.className = "badge bg-warning";
+                planBadge.innerHTML = `Plan: Pro Active (${selectedPlanName})`;
+            } else {
+                planBadge.className = "badge bg-success";
+                planBadge.innerHTML = "Plan: Free Mode (Max 2 Min)";
+            }
+        }
+
+        function saveStudentSession() {
+            try {
+                localStorage.setItem(STORAGE_STUDENT_SESSION, JSON.stringify({
+                    student: currentStudent,
+                    isProActive: isProActive,
+                    proExpiryTimestamp: proExpiryTimestamp,
+                    selectedPlanName: selectedPlanName,
+                    selectedPlanDays: selectedPlanDays
+                }));
+            } catch (e) {}
+        }
+
+        async function restoreStudentSession() {
+            try {
+                let raw = localStorage.getItem(STORAGE_STUDENT_SESSION);
+                if (!raw) return;
+                let data = JSON.parse(raw);
+                if (!data) return;
+
+                currentStudent = data.student || null;
+                if (data.isProActive && data.proExpiryTimestamp && Date.now() <= data.proExpiryTimestamp) {
+                    isProActive = true;
+                    proExpiryTimestamp = data.proExpiryTimestamp;
+                    selectedPlanName = data.selectedPlanName || "Pro Plan";
+                    selectedPlanDays = data.selectedPlanDays || 30;
+                }
+                updateNavbarSessionUI();
+
+                if (currentStudent && currentStudent.mobile) {
+                    await checkAndApplyProByMobile(currentStudent.mobile, currentStudent.name, true);
+                }
+            } catch (e) {}
+        }
+
+        async function checkAndApplyProByMobile(mobile, name, silent = false) {
+            let cleanMobile = normalizeMobile(mobile);
+            let matchedRecord = null;
+
+            if (isCloudReady && db) {
+                try {
+                    const qSnap = await db.collection("student_keys")
+                        .where("mobile", "==", cleanMobile)
+                        .get();
+                    qSnap.forEach(doc => {
+                        let rec = doc.data();
+                        if (rec && rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
+                                matchedRecord = rec;
+                            }
+                        }
+                    });
+                } catch (e) {
+                    console.warn("Cloud lookup error:", e);
+                }
+            }
+
+            if (!matchedRecord) {
+                Object.values(generatedKeys).forEach(rec => {
+                    if (rec && normalizeMobile(rec.mobile) === cleanMobile) {
+                        if (rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
+                                matchedRecord = rec;
+                            }
+                        }
+                    }
+                });
+            }
+
+            currentStudent = {
+                name: (name || (matchedRecord && matchedRecord.name) || "Student").trim(),
+                mobile: cleanMobile
+            };
+
+            if (matchedRecord) {
+                isProActive = true;
+                proExpiryTimestamp = matchedRecord.expiryTimestamp;
+                selectedPlanName = matchedRecord.label;
+                selectedPlanDays = matchedRecord.days;
+                saveStudentSession();
+                updateNavbarSessionUI();
+
+                if (!silent) {
+                    let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
+                    alert(`Welcome ${currentStudent.name}!\nYour Pro Plan (${selectedPlanName}) has been activated automatically.\nRemaining validity: approx. ${daysLeft} days.`);
+                }
+                return true;
+            } else {
+                isProActive = false;
+                proExpiryTimestamp = null;
+                saveStudentSession();
+                updateNavbarSessionUI();
+                if (!silent) {
+                    alert(`Signed in as ${currentStudent.name} (${cleanMobile}).\nNo active Pro subscription found for this mobile number. Free Mode (Max 2 Min) is active.`);
+                }
+                return false;
+            }
+        }
+
+        async function loginStudent() {
+            let name = document.getElementById("loginNameInput").value.trim();
+            let mobile = normalizeMobile(document.getElementById("loginMobileInput").value);
+
+            if (!name) {
+                alert("Please enter your full name.");
+                return;
+            }
+            if (mobile.length !== 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            let btn = document.getElementById("loginSubmitBtn");
+            btn.disabled = true;
+            btn.innerText = "Checking Plan...";
+
+            await checkAndApplyProByMobile(mobile, name, false);
+
+            btn.disabled = false;
+            btn.innerText = "Sign In & Check Plan";
+            closeModal("loginModal");
+        }
+
+        function logoutStudent() {
+            currentStudent = null;
+            isProActive = false;
+            proExpiryTimestamp = null;
+            try {
+                localStorage.removeItem(STORAGE_STUDENT_SESSION);
+            } catch (e) {}
+            updateNavbarSessionUI();
+            handleTimerSelectionChange();
+            alert("You have been signed out.");
+        }
+
+        function openModal(id) { 
+            document.getElementById(id).style.display = 'block'; 
+            if (id === 'upgradeModal') switchPlanCategory('cpct');
+            if (id === 'loginModal') {
+                document.getElementById("loginNameInput").value = "";
+                document.getElementById("loginMobileInput").value = "";
+            }
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My_Notes 247 - CPCT, MPHC AG3 & JJA Edition</title>
+    <style>
+        body { background-color: #eef2f5; font-family: Arial, sans-serif; user-select: none; padding: 10px; margin: 0; }
+        
+        .navbar { background-color: #212529; color: white; padding: 10px 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .navbar-brand { font-weight: bold; font-size: 1.2rem; color: #ffc107; text-decoration: none; }
+        .nav-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        
+        .nav-tabs { display: flex; background: #fff; padding: 5px; list-style: none; overflow-x: auto; gap: 6px; margin: 10px 0 0 0; border-radius: 6px 6px 0 0; border-bottom: 2px solid #dee2e6; }
+        .nav-link { background: #f8f9fa; border: 1px solid #ced4da; padding: 7px 14px; cursor: pointer; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+        .nav-link.active { background: #0d6efd; color: white; border-color: #0d6efd; }
+
+        .font-mangal { font-family: "Mangal", "Nirmala UI", Arial, sans-serif; font-size: 1.45rem; line-height: 2.4rem; }
+        .font-english { font-family: "Courier New", Courier, monospace; font-size: 1.3rem; line-height: 2.2rem; }
+
+        .typing-box { padding: 15px; border-radius: 8px; min-height: 135px; max-height: 180px; overflow-y: auto; background: #ffffff; border: 2px solid #ced4da; white-space: pre-wrap; word-break: break-word; }
+        .user-textarea { width: 100%; height: 125px; padding: 15px; border-radius: 8px; border: 2px solid #0d6efd; background: #ffffff; resize: none; outline: none; box-sizing: border-box; }
+
+        .stat-card { background: #f8f9fa; border-radius: 8px; padding: 8px; text-align: center; border: 1px solid #e9ecef; }
+        .stat-val { font-size: 1.3rem; font-weight: 700; color: #0d6efd; }
+        .stat-lbl { font-size: 0.7rem; color: #6c757d; text-transform: uppercase; font-weight: 600; }
+        
+        .container-fluid { background: #fff; padding: 15px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+        .col-md-3 { flex: 1; min-width: 200px; }
+        .col-md-2 { flex: 1; min-width: 140px; }
+        .col-md-4 { flex: 1; min-width: 180px; }
+        .col-md-6 { flex: 1; min-width: 240px; }
+        .col-md-12 { width: 100%; }
+        
+        .form-label { font-weight: bold; font-size: 0.85rem; display: block; margin-bottom: 4px; color: #495057; }
+        .form-select, .form-control { width: 100%; padding: 6px 10px; font-size: 0.9rem; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        
+        .btn { padding: 6px 12px; font-size: 0.85rem; font-weight: bold; border-radius: 4px; cursor: pointer; border: none; }
+        .btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+        .btn-success { background: #198754; color: white; }
+        .btn-warning { background: #ffc107; color: #000; }
+        .btn-info { background: #0dcaf0; color: #000; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-primary { background: #0d6efd; color: white; }
+        .btn-dark { background: #495057; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        
+        .plan-tab-btn { background: #f8f9fa; color: #333; border: 1px solid #ced4da; padding: 6px 12px; font-weight: 600; border-radius: 4px; cursor: pointer; }
+        .plan-tab-btn.active-plan-tab { background: #0d6efd; color: white; border-color: #0d6efd; }
+        
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .bg-success { background: #198754; color: white; }
+        .bg-warning { background: #ffc107; color: #000; }
+        .bg-info { background: #0dcaf0; color: #000; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; overflow-y: auto; }
+        .modal-dialog { background: #fff; width: 90%; max-width: 780px; margin: 30px auto; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .modal-header { background: #212529; color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 20px; }
+        .btn-close { background: transparent; color: white; border: none; font-size: 1.2rem; cursor: pointer; }
+
+        .pricing-card { border: 2px solid #dee2e6; border-radius: 8px; padding: 10px; text-align: center; background: #fff; cursor: pointer; height: 100%; }
+        .pricing-card:hover { border-color: #0d6efd; }
+        .pricing-card.selected { border-color: #198754; background: #f4fbf7; }
+
+        .key-box { background: #f8f9fa; border: 1px solid #ced4da; border-radius: 6px; padding: 12px; margin-top: 10px; }
+        .key-list { max-height: 220px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px; background: #fff; font-size: 0.85rem; }
+        .key-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #f1f3f5; gap: 8px; }
+        .key-item:last-child { border-bottom: none; }
+        
+        .char-correct { color: #198754; background-color: #d1e7dd; font-weight: bold; }
+        .char-incorrect { color: #dc3545; background-color: #f8d7da; text-decoration: underline; font-weight: bold; }
+        .char-current { background-color: #cfe2ff; border-left: 2px solid #0d6efd; color: #000; }
+        .char-pending { color: #6c757d; }
+
+        .cloud-status { font-size: 0.78rem; padding: 4px 8px; border-radius: 4px; background: #e9ecef; color: #495057; display: inline-block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a class="navbar-brand" href="#">⌨ My_Notes 247 (CPCT, MPHC AG3 & JJA Edition)</a>
+        <div class="nav-buttons">
+            <span id="studentInfoBadge" class="badge bg-info" style="display: none;"></span>
+            <span id="activePlanBadge" class="badge bg-success">Plan: Free Mode (Max 2 Min)</span>
+            <button id="studentLoginBtn" class="btn btn-primary btn-sm" onclick="openModal('loginModal')">Student Login</button>
+            <button id="studentLogoutBtn" class="btn btn-secondary btn-sm" style="display: none;" onclick="logoutStudent()">Logout</button>
+            <button class="btn btn-info btn-sm" onclick="openMyPlansModal()">My Plans</button>
+            <button class="btn btn-warning btn-sm" onclick="openModal('upgradeModal')">Buy Pro</button>
+            <button id="adminPanelBtn" class="btn btn-dark btn-sm" style="display: none;" onclick="openAdminModal()">Admin Panel</button>
+        </div>
+    </div>
+
+    <ul class="nav-tabs" id="examTabs">
+        <li><button class="nav-link active" onclick="switchCategory(1)">1. CPCT Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(2)">2. CPCT English (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(3)">3. MPHC AG3 Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(4)">4. MPHC AG3 English (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(5)">5. MPHC JJA Hindi (20 Sets)</button></li>
+        <li><button class="nav-link" onclick="switchCategory(6)">6. MPHC JJA English (20 Sets)</button></li>
+    </ul>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="form-label">Select Passage:</label>
+                <select id="passageSelect" class="form-select" onchange="loadSelectedPassage()"></select>
+            </div>
+            <div class="col-md-3" id="fontSelectCol">
+                <label class="form-label">Mangal Hindi Layout:</label>
+                <select id="fontSelect" class="form-select" onchange="applySelectedFont()">
+                    <option value="remington">Mangal (Remington Gail)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Duration (1-30 Min):</label>
+                <select id="timerSelect" class="form-select" onchange="handleTimerSelectionChange()">
+                    <option value="1">1 Minute</option>
+                    <option value="2" selected>2 Minutes (Free Max)</option>
+                    <option value="3">3 Minutes (Pro)</option>
+                    <option value="5">5 Minutes (Pro)</option>
+                    <option value="10">10 Minutes (Pro)</option>
+                    <option value="15">15 Minutes (Pro)</option>
+                    <option value="20">20 Minutes (Pro)</option>
+                    <option value="30">30 Minutes (Pro)</option>
+                </select>
+            </div>
+            <div class="col-md-2" style="padding-top: 22px;">
+                <div style="display: flex; gap: 10px; font-size: 0.85rem; font-weight: bold;">
+                    <label><input type="checkbox" id="toggleHighlight" checked onchange="renderReferenceText(document.getElementById('userInput').value)"> Highlight</label>
+                    <label><input type="checkbox" id="toggleBackspace" checked> Backspace</label>
+                </div>
+            </div>
+            <div class="col-md-2" style="padding-top: 20px; display: flex; gap: 5px;">
+                <button class="btn btn-danger" style="width: 100%;" onclick="resetTest()">Reset</button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span style="font-weight: bold; font-size: 0.85rem; color: #6c757d;">Reference Passage</span>
+                <span id="examRuleInfo" class="badge bg-success">Offline Mode Active</span>
+            </div>
+            <div id="referenceBox" class="typing-box font-mangal">Select passage and start typing.</div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <textarea id="userInput" class="user-textarea font-mangal" placeholder="यहाँ लिखना प्रारंभ करें..." oninput="handleTypingInput()" onkeydown="handleKeyDown(event)" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+
+        <div class="row" id="statsContainerRow">
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="timeDisp">2:00</div><div class="stat-lbl">Time Left</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="wpmDisp">0</div><div class="stat-lbl">Gross WPM</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="netWpmDisp">0</div><div class="stat-lbl">Net WPM</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="accuracyDisp">100%</div><div class="stat-lbl">Accuracy</div></div></div>
+            <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="backspaceDisp" style="color: #dc3545;">0</div><div class="stat-lbl">Backspaces</div></div></div>
+            <div class="col-md-2" id="marksCardCol"><div class="stat-card"><div class="stat-val" id="marksDisp" style="color: #0d6efd;">50.0</div><div class="stat-lbl">MPHC Marks</div></div></div>
+        </div>
+    </div>
+
+    <!-- Student Login Modal (Name + Mobile No -> Auto Pro Activation) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-dialog" style="max-width: 440px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Student Sign In</h5>
+                <button class="btn-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.88rem; color: #555; margin-top: 0;">Enter your full name and registered mobile number to check and activate your Pro subscription automatically.</p>
+                <div style="margin-bottom: 12px;">
+                    <label class="form-label">Full Name:</label>
+                    <input type="text" id="loginNameInput" class="form-control" placeholder="Enter your full name">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label class="form-label">Mobile Number (10 Digits):</label>
+                    <input type="tel" id="loginMobileInput" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number">
+                </div>
+                <button id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 9px;" onclick="loginStudent()">Sign In &amp; Check Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-dialog" style="max-width: 860px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Admin Panel - Student Pro Activation &amp; Key Manager</h5>
+                <button class="btn-close" onclick="closeModal('adminModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="adminLoginBox" style="text-align: center; padding: 10px 0;">
+                    <p style="font-size: 0.9rem; color: #495057; margin-top: 0;">Enter Admin PIN to unlock the panel:</p>
+                    <div style="display: flex; gap: 8px; max-width: 340px; margin: 0 auto;">
+                        <input type="password" id="adminPinInput" class="form-control" placeholder="Enter Admin PIN">
+                        <button class="btn btn-primary" onclick="verifyAdminPin()">Unlock</button>
+                    </div>
+                </div>
+
+                <div id="adminDashboardBox" style="display: none;">
+                    <div id="cloudStatusBanner" class="cloud-status">Database Status: Checking...</div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Student Full Name:</label>
+                            <input type="text" id="adminStudentNameInput" class="form-control" placeholder="Enter student full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Student Mobile Number (10 Digits):</label>
+                            <input type="tel" id="adminStudentMobileInput" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Select Exam / Plan Category:</label>
+                            <select id="adminExamSelect" class="form-select">
+                                <option value="CPCT">CPCT (Hindi + English)</option>
+                                <option value="MPHC_AG3">MP High Court AG3 (Hindi + English)</option>
+                                <option value="MPHC_JJA">MP High Court JJA (Hindi + English)</option>
+                                <option value="MPHC_ALL">MP High Court All (AG3 + JJA)</option>
+                                <option value="COMBO">CPCT + MP High Court Combo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Select Plan Validity:</label>
+                            <select id="adminPlanSelect" class="form-select">
+                                <option value="30|1 Month">1 Month (30 Days)</option>
+                                <option value="60|2 Months" selected>2 Months (60 Days)</option>
+                                <option value="90|3 Months">3 Months (90 Days)</option>
+                                <option value="180|6 Months">6 Months (180 Days)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="adminGenerateBtn" class="btn btn-success" style="width: 100%; padding: 9px;" onclick="generateUniqueKey()">Generate Key &amp; Link to Student Mobile</button>
+
+                    <div class="key-box">
+                        <label class="form-label">Generated Unique Key:</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="generatedKeyOutput" class="form-control" readonly placeholder="Click Generate to create &amp; link key" style="font-weight: bold; background: #fff;">
+                            <button class="btn btn-primary" onclick="copyGeneratedKey()">Copy Key</button>
+                        </div>
+                        <small id="generatedKeyMeta" style="color: #198754; font-weight: 600; display: block; margin-top: 6px;"></small>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                            <label class="form-label" style="margin:0;">Registered Students &amp; Keys (<span id="keysCountBadge">0</span>):</label>
+                            <div style="display: flex; gap: 6px;">
+                                <input type="text" id="adminSearchInput" class="form-control" style="width: 190px; padding: 3px 8px; font-size: 0.8rem;" placeholder="Search name or mobile..." oninput="renderGeneratedKeysList()">
+                                <button class="btn btn-sm btn-danger" onclick="deleteAllGeneratedKeys()">Delete All</button>
+                            </div>
+                        </div>
+                        <div id="adminKeysList" class="key-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 style="margin:0;">Typing Performance Result</h5>
+                <button class="btn-close" onclick="closeModal('resultModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TOTAL WORDS</small><br><strong id="resTotalWords" style="font-size:1.2rem;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>CORRECT</small><br><strong id="resCorrectWords" style="font-size:1.2rem; color:#198754;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>INCORRECT</small><br><strong id="resIncorrectWords" style="font-size:1.2rem; color:#dc3545;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>BACKSPACES</small><br><strong id="resBackspaces" style="font-size:1.2rem; color:#dc3545;">0</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>GROSS SPEED</small><br><strong id="resGrossWpm" style="font-size:1.2rem; color:#0d6efd;">0 WPM</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>NET SPEED</small><br><strong id="resNetWpm" style="font-size:1.2rem; color:#198754;">0 WPM</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>ACCURACY</small><br><strong id="resAccuracy" style="font-size:1.2rem; color:#0dcaf0;">100%</strong></div></div>
+                    <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TIME TAKEN</small><br><strong id="resTimeTaken" style="font-size:1.2rem;">00:00</strong></div></div>
+                    <div class="col-md-12" id="resMarksBox"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>MPHC MARKS OBTAINED (Out of 50)</small><br><strong id="resMarks" style="font-size:1.5rem; color:#ffc107;">50.0 / 50</strong></div></div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; padding: 10px;" onclick="closeModal('resultModal'); resetTest();">Take Test Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Pro Modal -->
+    <div id="upgradeModal" class="modal">
+        <div class="modal-dialog" style="max-width: 800px;">
+            <div class="modal-header">
+                <h5 style="margin:0;">Pro Subscription Plans (CPCT, MPHC AG3 &amp; JJA)</h5>
+                <button class="btn-close" onclick="closeModal('upgradeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; gap: 5px; margin-bottom: 15px; justify-content: center; flex-wrap: wrap;" id="planTabNav">
+                    <button class="plan-tab-btn active-plan-tab" id="tabBtnCpct" onclick="switchPlanCategory('cpct')">CPCT Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnAg3" onclick="switchPlanCategory('ag3')">MPHC AG3 Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnJja" onclick="switchPlanCategory('jja')">MPHC JJA Plans</button>
+                    <button class="plan-tab-btn" id="tabBtnCombo" onclick="switchPlanCategory('combo')">CPCT + MPHC Combo</button>
+                </div>
+
+                <div id="planCatCpct" class="row">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card selected" onclick="selectPlan('CPCT 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatAg3" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC AG3 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatJja" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('MPHC JJA 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatCombo" class="row" style="display:none;">
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 1 Month', 30, 149, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹149</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 2 Months', 60, 249, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹249</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 3 Months', 90, 349, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹349</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('Combo 6 Months', 180, 599, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹599</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
+                </div>
+
+                <div style="background: #fff8e6; border: 1px solid #ffc107; padding: 10px 14px; border-radius: 8px; text-align: center; margin-top: 14px; font-size: 0.88rem; color: #212529;">
+                    <strong>Support / Contact No.:</strong> <span id="proSupportContact">+91-8103776189</span> &nbsp;|&nbsp; Share your <strong>Full Name &amp; Mobile No.</strong> after payment, then use <strong>Student Login</strong> to activate your Pro Plan automatically.
+                </div>
+
+                <div style="background: #e8f8f0; border: 2px dashed #198754; padding: 15px; border-radius: 8px; text-align: center; margin-top: 12px;">
+                    <h5 style="color: #198754; margin-top:0;">Manual Activation Key (Optional)</h5>
+                    <p style="font-size: 0.85rem; color: #555;">Selected Plan: <strong id="selectedPlanNameText">CPCT 2 Months (₹149)</strong>. Enter an activation key below if you have one.</p>
+                    <input type="text" id="activationKeyInput" class="form-control" placeholder="Enter Unique Activation Key" style="margin-bottom: 10px; text-align: center; font-weight: bold;">
+                    <button class="btn btn-success" style="width: 100%;" onclick="activateProLicense()">Activate Plan Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Plans Modal -->
+    <div id="myPlansModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 style="margin:0;">My Subscription Status</h5>
+                <button class="btn-close" onclick="closeModal('myPlansModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <h4 id="modalPlanStatus" style="color: #6c757d;">Free Mode Active</h4>
+                <p id="modalPlanDesc" style="color: #555; font-size: 0.9rem;">Duration restricted to max 2 minutes in Free mode. Upgrade to Pro for 1 to 30 mins tests.</p>
+                <button class="btn btn-warning" style="width: 100%;" onclick="closeModal('myPlansModal'); openModal('upgradeModal');">Upgrade to Pro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat v9) for Cloud Sync across Admin & Student Devices -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let db = null;
+        let isCloudReady = false;
+
+        function initFirebaseCloud() {
+            try {
+                if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined") {
+                    firebase.initializeApp(FIREBASE_CONFIG);
+                    db = firebase.firestore();
+                    isCloudReady = true;
+                }
+            } catch (e) {
+                console.warn("Firebase init skipped:", e);
+                isCloudReady = false;
+            }
+            updateCloudStatusUI();
+        }
+
+        function updateCloudStatusUI() {
+            const banner = document.getElementById("cloudStatusBanner");
+            if (!banner) return;
+            if (isCloudReady) {
+                banner.style.background = "#d1e7dd";
+                banner.style.color = "#0f5132";
+                banner.innerHTML = "<strong>Cloud Sync Active:</strong> Keys generated in Admin are stored online and auto-activate when the student signs in.";
+            } else {
+                banner.style.background = "#fff3cd";
+                banner.style.color = "#664d03";
+                banner.innerHTML = "<strong>Local Mode Active:</strong> Keys are currently stored in this browser only. Add <code>FIREBASE_CONFIG</code> to enable cross-device auto-activation.";
+            }
+        }
+
+        const ADMIN_PIN = "475661";
+        const STORAGE_KEYS_DB = "mynotes247_generated_keys_v2";
+        const STORAGE_STUDENT_SESSION = "mynotes247_student_session_v2";
+
+        let currentCategory = 1, timerInterval = null, timeLeft = 120, totalSelectedTime = 120, isTestRunning = false, backspaceCount = 0;
+        let testStartTime = null;
+        let originalPassageText = "";
+        let pendingChhotiIMatra = false;
+        
+        let isProActive = false;
+        let proExpiryTimestamp = null;
+        let selectedPlanName = "CPCT 2 Months";
+        let selectedPlanDays = 60;
+        let currentStudent = null;
+
+        const remingtonGailMap = {
+            '`': '़', '1': '१', '2': '२', '3': '३', '4': '४', '5': '५', '6': '६', '7': '७', '8': '८', '9': '९', '0': '०', '-': '-', '=': 'ृ',
+            'q': 'ु', 'w': 'ू', 'e': 'म', 'r': 'त', 't': 'ज', 'y': 'ल', 'u': 'न', 'i': 'प', 'o': 'व', 'p': 'च', '[': 'ख्', ']': ',', '\\': '?',
+            'a': 'ो', 's': 'े', 'd': 'क', 'f': 'ि', 'g': 'ह', 'h': 'ी', 'j': 'र', 'k': 'ा', 'l': 'स', ';': 'य', '\'': 'श्',
+            'z': '्र', 'x': 'ग', 'c': 'ब', 'v': 'अ', 'b': 'इ', 'n': 'द', 'm': 'उ', ',': 'ए', '.': 'ण्', '/': 'ध्',
+            'Q': 'फ', 'W': 'ॅ', 'E': 'म्', 'R': 'त्', 'T': 'ज्', 'Y': 'ल्', 'U': 'न्', 'I': 'प्', 'O': 'व्', 'P': 'च्', '{': 'क्ष्', '}': 'द्व', '|': '।',
+            'A': 'ा', 'S': 'ै', 'D': 'क्', 'F': 'थ्', 'G': 'ळ', 'H': 'भ्', 'J': 'श्र', 'K': 'ज्ञ', 'L': 'स्', ':': 'रू', '"': 'ष्',
+            'Z': 'र्', 'X': 'ग्', 'C': 'ब्', 'V': 'ट', 'B': 'ठ', 'N': 'छ', 'M': 'ड', '<': 'ढ', '>': 'झ', '?': 'घ्'
+        };
+
+        let cpctHindiTexts = {
+            1: "एक जमाव जो आरंभ में विधि अनुकूल हो, अपने सदस्‍यों के अनुवर्ती कार्य द्वारा विधि उत्‍पीड़न जमाव में संशोधित हो सकता है। धारा 141 भारतीय दण्‍ड संहिता के साथ संलग्‍न स्‍पष्‍टीकरण में यह उपबंध है कि 'कोई जमाव जो इकट्ठा होते समय विधि उत्‍पीड़न नहीं था'",
+            2: "क्‍या शुष्‍क वायुमण्‍डल में आर्द्रता उत्‍पन्‍न की जा सकती है, क्‍या सुखे आसमान से वर्षा हो सकती है, यह प्रश्‍न इस प्रकार ही है, जिस प्रकार कि यह पूछना कि, क्‍या कठोर प्रकृति कोमल बनाई जा सकती है। मोटेतौर से यह प्रतीत होता है कि आधार न हो तो परिणाम कैसे उत्‍पन्‍न हो सकता है, पर वात यह है नही प्रकृति के अन्‍तराल का गहन अध्‍ययन करें तो प्रतीत होगा कि सर्वत्र बीज रूप से सभी पदार्थ और सभी परिस्थितियां मौजूद है। किसी वस्‍तु का कहीं पूर्णतया अभाव नहीं। बीज रूप से हर वस्‍तु हर जगह विद्यमान है। जो नही है, उसे भी प्रयत्‍न करने पर उगाया जा सकता है। कृत्रिम वर्षा के प्रयोग अब अधिक सफल होते जा रहे है और जहां बादल नही है, वहां बादल लाने तथा जिन बादलों में पानी नही है, उनमें बरसने वाली घटा उत्‍पन्‍न करना अब सत्‍य और प्रत्यक्ष होता जा रहा है। सोडियम क्लोराइड भरे गुब्‍बारे आकाश में उडाते है, वे एक निश्चित ऊंचाई पर जाकर अपने आप फट जाते है और वह नमक उस क्षेत्र में उडने वाले बादलों पर छिडक जाता है और वर्षा होने लगती है। कृत्रिम वर्षा की दूसरी विधि है, रासायनिक पदार्थ के संयोग से कृत्रिम बादल बनाना। हवा में जो नमी होती है, उसे एक जगह एकत्रित करने वाले रसायन यदि बिखेर दिये जायें तो समुद्र से उठने वाले मानसून की प्रतीक्षा न करनी पडेगी, स्‍थानीय वायु में भरा हुआ जल अंश ही सघन होकर बादलों के रूप में प्रकट होगा। कार्बन डाई ऑक्‍साइड को घनीभूत करके सूखी बर्फ की तरह जमा लिया जाता है और उसका बुरादा बादलों पर छिडका जाता है, इससे वे वर्षा करने की स्थिति में आ जाते है। सिल्वर ऑक्‍साइड का धुंआ छोडने से भी यही प्रयोजन पूरा हो सकता है। छोटे जल कणों को परस्‍पर एकत्रित होकर बडे जल कणों का रूप बना लेने और बूंद बनकर बरसने लगने की पृष्‍ठभूमि उपरोक्‍त रसायनों से बनाई जा सकती है। एक प्रयोग यह है कि जलता हुआ तेल आकाश में छोडकर उस धुंए से बादलों को आकर्षित किया जाये। यह प्रयोग अमेरिका में पूर्ण सफल रहा है। यज्ञ से वर्षा होने की बात भी इसी आधार पर साबित होती है। प्राचीन भारत के विज्ञानी इस रहस्‍य से परिचित थे। इसलिए उन्‍होंने धार्मिक और आध्‍यात्मिक प्रयोजन के साथ साथ उपयुक्‍त वर्षा कराने वाली प्रक्रिया का यज्ञ रूप में विकास किया। कृत्रिम वर्षा का शोधकार्य भारत में भी चल रहा है। कौंसिल आफ सांइटीफिक एण्‍ड इण्‍डस्टियल रिसर्च ने इसके लिए एक विशेष व्‍यवस्‍था की है। उसका नाम है, रेन एण्‍ड क्‍लाइड रिसर्च यूनिट। अन्‍य देशों में भी इस प्रकार के प्रयोग चल रहे है कि वर्षा कराने या रोकने का अधिकार अकेले इन्द्र देवता के हाथों में ही न रहे, वरना मनुष्‍य भी उसका अधिकारी, हिस्‍सेदार बन जाये। मनुष्‍य की प्रकृति जन्‍मजात होती है और वह बदली नहीं जा सकती। समाज की परिस्थितियां युग का परिपाक है, हम उसमें क्‍या कर सकते है, यह दोनों ही विचार निरर्थक और निराशावादी है। कृत्रिम वर्षा के सफल प्रयोगों पर दृष्टिपात करें तो यह आशा सहज ही वैध सकती है कि मानवी प्रकृति और समाज की परिस्थितियों को अभीष्‍ट दिशा में मोडा मरोडा नही जा सकता।",
+            3: "यहाँ CPCT Hindi Set 3 का मैटर लिखें",
+            4: "यहाँ CPCT Hindi Set 4 का मैटर लिखें",
+            5: "यहाँ CPCT Hindi Set 5 का मैटर लिखें"
+        };
+        for (let i = 6; i <= 20; i++) {
+            cpctHindiTexts[i] = `यहाँ CPCT Hindi Set ${i} का मैटर लिखें`;
+        }
+
+        let cpctEnglishTexts = {
+            1: "Lithosphere is the rigid outermost shell of a terrestrial type planet or natural satellite. It is composed of the crust and the portion of the upper mantle that behaves elastically on time scales of thousands of years or greater. The crust and upper mantle are distinguished on the basis of chemistry and mineralogy. Lithosphere includes the crust and the uppermost mantle which constitutes the hard and rigid outer layer of the Earth. The lithosphere is subdivided into tectonic plates. The lithosphere is underlain by the asthenosphere which is the hotter and deeper part of the upper mantle. The boundary between lithosphere and asthenosphere is defined by a difference in response to stress. The lithosphere remains rigid for long periods of geologic time in which it deforms elastically and through brittle failure while the asthenosphere deforms viscously and accommodates strain through plastic deformation. The thickness of the lithosphere is thus considered to be the depth to the level which is associated with the transition between brittle and viscous behaviour. The lithosphere can be divided into oceanic and continental lithosphere. Oceanic lithosphere is associated with oceanic crust and exists in the ocean basins. Continental lithosphere is associated with continental crust and underlies the continents and continental shelves. Oceanic lithosphere is denser than continental lithosphere and contains igneous rock rich in magnesium and iron. Young oceanic lithosphere found at mid ocean ridges is no thicker than the crust but oceanic lithosphere thickens as it ages and moves away from the mid ocean ridge. The oldest oceanic lithosphere is typically about one forty km thick. This thickening occurs by conductive cooling which converts hot asthenosphere into lithospheric mantle and causes the oceanic lithosphere to become increasingly thick and dense with age. In fact oceanic lithosphere is thermal boundary layer for the convection in the mantle. The crust is distinguished from the upper mantle by the change in chemical composition that takes place at the Moho discontinuity. The Moho marks the transition in composition between the rocky outer crust and the more plastic mantle of Earth. The oldest parts of continental lithosphere underlie cratons and the mantle lithosphere there is thicker and less dense than typical. The relatively low density of such mantle roots of cratons helps to stabilize these regions. Craton is a large stable block of crust that forms the nucleus of a continent. A subduction zone is the place where two lithospheric plates come together riding over one another. Because of its relatively low density continental lithosphere that arrives at",
+            2: "Type CPCT English Set 2 matter here",
+            3: "Type CPCT English Set 3 matter here",
+            4: "Type CPCT English Set 4 matter here",
+            5: "Type CPCT English Set 5 matter here"
+        };
+        for (let i = 6; i <= 20; i++) {
+            cpctEnglishTexts[i] = `Type CPCT English Set ${i} matter here`;
+        }
+
+        let mphcAg3HindiTexts = {};
+        let mphcAg3EnglishTexts = {};
+        let mphcJjaHindiTexts = {};
+        let mphcJjaEnglishTexts = {};
+        for (let i = 1; i <= 20; i++) {
+            mphcAg3HindiTexts[i] = `यहाँ MPHC AG3 Hindi Set ${i} का मैटर लिखें`;
+            mphcAg3EnglishTexts[i] = `Type MPHC AG3 English Set ${i} matter here`;
+            mphcJjaHindiTexts[i] = `यहाँ MPHC JJA Hindi Set ${i} का मैटर लिखें`;
+            mphcJjaEnglishTexts[i] = `Type MPHC JJA English Set ${i} matter here`;
+        }
+
+        let passageStore = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+        for (let i = 1; i <= 20; i++) {
+            passageStore[1].push({ id: 1000 + i, title: `CPCT Hindi - Set ${i}`, text: (cpctHindiTexts[i] || "").trim() });
+            passageStore[2].push({ id: 2000 + i, title: `CPCT English - Set ${i}`, text: (cpctEnglishTexts[i] || "").trim() });
+            passageStore[3].push({ id: 3000 + i, title: `MPHC AG3 Hindi - Set ${i}`, text: (mphcAg3HindiTexts[i] || "").trim() });
+            passageStore[4].push({ id: 4000 + i, title: `MPHC AG3 English - Set ${i}`, text: (mphcAg3EnglishTexts[i] || "").trim() });
+            passageStore[5].push({ id: 5000 + i, title: `MPHC JJA Hindi - Set ${i}`, text: (mphcJjaHindiTexts[i] || "").trim() });
+            passageStore[6].push({ id: 6000 + i, title: `MPHC JJA English - Set ${i}`, text: (mphcJjaEnglishTexts[i] || "").trim() });
+        }
+
+        let generatedKeys = {};
+
+        function normalizeMobile(mob) {
+            return (mob || "").replace(/\D/g, "").slice(-10);
+        }
+
+        function applyAdminButtonVisibility() {
+            const params = new URLSearchParams(window.location.search);
+            const showAdminBtn = params.get("admin") === "1";
+            const btn = document.getElementById("adminPanelBtn");
+            if (btn) {
+                btn.style.display = showAdminBtn ? "inline-block" : "none";
+            }
+        }
+
+        function loadStoredKeys() {
+            try {
+                let raw = localStorage.getItem(STORAGE_KEYS_DB);
+                if (raw) {
+                    let parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        generatedKeys = parsed;
+                    }
+                }
+            } catch (e) {
+                generatedKeys = {};
+            }
+        }
+
+        function saveStoredKeys() {
+            try {
+                localStorage.setItem(STORAGE_KEYS_DB, JSON.stringify(generatedKeys));
+            } catch (e) {}
+        }
+
+        async function syncKeysFromCloud() {
+            if (!isCloudReady || !db) return;
+            try {
+                const snap = await db.collection("student_keys").get();
+                let cloudMap = {};
+                snap.forEach(doc => {
+                    cloudMap[doc.id] = doc.data();
+                });
+                generatedKeys = Object.assign({}, generatedKeys, cloudMap);
+                saveStoredKeys();
+            } catch (e) {
+                console.warn("Cloud fetch failed:", e);
+            }
+        }
+
+        function updateNavbarSessionUI() {
+            const studentBadge = document.getElementById("studentInfoBadge");
+            const loginBtn = document.getElementById("studentLoginBtn");
+            const logoutBtn = document.getElementById("studentLogoutBtn");
+            const planBadge = document.getElementById("activePlanBadge");
+
+            if (currentStudent && currentStudent.mobile) {
+                studentBadge.style.display = "inline-block";
+                studentBadge.innerText = `👤 ${currentStudent.name} (${currentStudent.mobile})`;
+                loginBtn.style.display = "none";
+                logoutBtn.style.display = "inline-block";
+            } else {
+                studentBadge.style.display = "none";
+                loginBtn.style.display = "inline-block";
+                logoutBtn.style.display = "none";
+            }
+
+            if (isProActive) {
+                planBadge.className = "badge bg-warning";
+                planBadge.innerHTML = `Plan: Pro Active (${selectedPlanName})`;
+            } else {
+                planBadge.className = "badge bg-success";
+                planBadge.innerHTML = "Plan: Free Mode (Max 2 Min)";
+            }
+        }
+
+        function saveStudentSession() {
+            try {
+                localStorage.setItem(STORAGE_STUDENT_SESSION, JSON.stringify({
+                    student: currentStudent,
+                    isProActive: isProActive,
+                    proExpiryTimestamp: proExpiryTimestamp,
+                    selectedPlanName: selectedPlanName,
+                    selectedPlanDays: selectedPlanDays
+                }));
+            } catch (e) {}
+        }
+
+        async function restoreStudentSession() {
+            try {
+                let raw = localStorage.getItem(STORAGE_STUDENT_SESSION);
+                if (!raw) return;
+                let data = JSON.parse(raw);
+                if (!data) return;
+
+                currentStudent = data.student || null;
+                if (data.isProActive && data.proExpiryTimestamp && Date.now() <= data.proExpiryTimestamp) {
+                    isProActive = true;
+                    proExpiryTimestamp = data.proExpiryTimestamp;
+                    selectedPlanName = data.selectedPlanName || "Pro Plan";
+                    selectedPlanDays = data.selectedPlanDays || 30;
+                }
+                updateNavbarSessionUI();
+
+                if (currentStudent && currentStudent.mobile) {
+                    await checkAndApplyProByMobile(currentStudent.mobile, currentStudent.name, true);
+                }
+            } catch (e) {}
+        }
+
+        async function checkAndApplyProByMobile(mobile, name, silent = false) {
+            let cleanMobile = normalizeMobile(mobile);
+            let matchedRecord = null;
+
+            if (isCloudReady && db) {
+                try {
+                    const qSnap = await db.collection("student_keys")
+                        .where("mobile", "==", cleanMobile)
+                        .get();
+                    qSnap.forEach(doc => {
+                        let rec = doc.data();
+                        if (rec && rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
+                                matchedRecord = rec;
+                            }
+                        }
+                    });
+                } catch (e) {
+                    console.warn("Cloud lookup error:", e);
+                }
+            }
+
+            if (!matchedRecord) {
+                Object.values(generatedKeys).forEach(rec => {
+                    if (rec && normalizeMobile(rec.mobile) === cleanMobile) {
+                        if (rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
+                                matchedRecord = rec;
+                            }
+                        }
+                    }
+                });
+            }
+
+            currentStudent = {
+                name: (name || (matchedRecord && matchedRecord.name) || "Student").trim(),
+                mobile: cleanMobile
+            };
+
+            if (matchedRecord) {
+                isProActive = true;
+                proExpiryTimestamp = matchedRecord.expiryTimestamp;
+                selectedPlanName = matchedRecord.label;
+                selectedPlanDays = matchedRecord.days;
+                saveStudentSession();
+                updateNavbarSessionUI();
+
+                if (!silent) {
+                    let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
+                    alert(`Welcome ${currentStudent.name}!\nYour Pro Plan (${selectedPlanName}) has been activated automatically.\nRemaining validity: approx. ${daysLeft} days.`);
+                }
+                return true;
+            } else {
+                isProActive = false;
+                proExpiryTimestamp = null;
+                saveStudentSession();
+                updateNavbarSessionUI();
+                if (!silent) {
+                    alert(`Signed in as ${currentStudent.name} (${cleanMobile}).\nNo active Pro subscription found for this mobile number. Free Mode (Max 2 Min) is active.`);
+                }
+                return false;
+            }
+        }
+
+        async function loginStudent() {
+            let name = document.getElementById("loginNameInput").value.trim();
+            let mobile = normalizeMobile(document.getElementById("loginMobileInput").value);
+
+            if (!name) {
+                alert("Please enter your full name.");
+                return;
+            }
+            if (mobile.length !== 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            let btn = document.getElementById("loginSubmitBtn");
+            btn.disabled = true;
+            btn.innerText = "Checking Plan...";
+
+            await checkAndApplyProByMobile(mobile, name, false);
+
+            btn.disabled = false;
+            btn.innerText = "Sign In & Check Plan";
+            closeModal("loginModal");
+        }
+
+        function logoutStudent() {
+            currentStudent = null;
+            isProActive = false;
+            proExpiryTimestamp = null;
+            try {
+                localStorage.removeItem(STORAGE_STUDENT_SESSION);
+            } catch (e) {}
+            updateNavbarSessionUI();
+            handleTimerSelectionChange();
+            alert("You have been signed out.");
+        }
+
+        function openModal(id) { 
+            document.getElementById(id).style.display = 'block'; 
+            if (id === 'upgradeModal') switchPlanCategory('cpct');
+            if (id === 'loginModal') {
+                document.getElementById("loginNameInput").value = "";
+                document.getElementById("loginMobileInput").value = "";
+            }
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function openAdminModal() {
+            document.getElementById("adminPinInput").value = "";
+            document.getElementById("adminLoginBox").style.display = "block";
+            document.getElementById("adminDashboardBox").style.display = "none";
+            openModal('adminModal');
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+                e.preventDefault();
+                openAdminModal();
+            }
+        });
+
+        async function verifyAdminPin() {
+            let enteredPin = document.getElementById("adminPinInput").value.trim();
+            if (enteredPin === ADMIN_PIN) {
+                document.getElementById("adminLoginBox").style.display = "none";
+                document.getElementById("adminDashboardBox").style.display = "block";
+                updateCloudStatusUI();
+                await syncKeysFromCloud();
+                renderGeneratedKeysList();
+            } else {
+                alert("Incorrect Admin PIN. Please enter the valid PIN.");
+            }
+        }
+
+        async function generateUniqueKey() {
+            let studentName = document.getElementById("adminStudentNameInput").value.trim();
+            let studentMobile = normalizeMobile(document.getElementById("adminStudentMobileInput").value);
+
+            if (!studentName) {
+                alert("Please enter the student's full name.");
+                return;
+            }
+            if (studentMobile.length !== 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            let examCode = document.getElementById("adminExamSelect").value;
+            let examText = document.getElementById("adminExamSelect").options[document.getElementById("adminExamSelect").selectedIndex].text;
+            let planParts = document.getElementById("adminPlanSelect").value.split("|");
+            let days = parseInt(planParts[0], 10);
+            let planLabel = planParts[1];
+
+            let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let randomPart = "";
+            for (let i = 0; i < 6; i++) {
+                randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            let newKey = `${examCode}-${days}D-${randomPart}`;
+            while (generatedKeys.hasOwnProperty(newKey)) {
+                randomPart = "";
+                for (let i = 0; i < 6; i++) {
+                    randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                newKey = `${examCode}-${days}D-${randomPart}`;
+            }
+
+            let fullLabel = `${examText} (${planLabel})`;
+            let now = Date.now();
+            let expiryTimestamp = now + (days * 24 * 60 * 60 * 1000);
+
+            let keyRecord = {
+                key: newKey,
+                name: studentName,
+                mobile: studentMobile,
+                days: days,
+                label: fullLabel,
+                createdAt: now,
+                expiryTimestamp: expiryTimestamp
+            };
+
+            let genBtn = document.getElementById("adminGenerateBtn");
+            genBtn.disabled = true;
+            genBtn.innerText = "Saving...";
+
+            generatedKeys[newKey] = keyRecord;
+            saveStoredKeys();
+
+            if (isCloudReady && db) {
+                try {
+                    await db.collection("student_keys").doc(newKey).set(keyRecord);
+                } catch (e) {
+                    alert("Cloud save encountered an issue, but the key is saved locally: " + e.message);
+                }
+            }
+
+            genBtn.disabled = false;
+            genBtn.innerText = "Generate Key & Link to Student Mobile";
+
+            document.getElementById("generatedKeyOutput").value = newKey;
+            document.getElementById("generatedKeyMeta").innerText = `Student: ${studentName} (${studentMobile}) | Plan: ${fullLabel} | Validity: ${days} Days`;
+            document.getElementById("adminStudentNameInput").value = "";
+            document.getElementById("adminStudentMobileInput").value = "";
+            renderGeneratedKeysList();
+        }
+
+        function copyGeneratedKey() {
+            let input = document.getElementById("generatedKeyOutput");
+            if (!input.value) {
+                alert("Generate a unique key first.");
+                return;
+            }
+            input.select();
+            document.execCommand("copy");
+            alert(`Key Copied: ${input.value}`);
+        }
+
+        async function deleteSingleKey(key) {
+            if (!generatedKeys.hasOwnProperty(key)) return;
+            delete generatedKeys[key];
+            saveStoredKeys();
+
+            if (isCloudReady && db) {
+                try {
+                    await db.collection("student_keys").doc(key).delete();
+                } catch (e) {}
+            }
+
+            if (document.getElementById("generatedKeyOutput").value === key) {
+                document.getElementById("generatedKeyOutput").value = "";
+                document.getElementById("generatedKeyMeta").innerText = "";
+            }
+            renderGeneratedKeysList();
+        }
+
+        async function deleteAllGeneratedKeys() {
+            let keys = Object.keys(generatedKeys);
+            if (keys.length === 0) {
+                alert("There are no keys to delete.");
+                return;
+            }
+            if (confirm("Are you sure you want to delete all generated keys and student records?")) {
+                if (isCloudReady && db) {
+                    for (let k of keys) {
+                        try { await db.collection("student_keys").doc(k).delete(); } catch (e) {}
+                    }
+                }
+                generatedKeys = {};
+                saveStoredKeys();
+                document.getElementById("generatedKeyOutput").value = "";
+                document.getElementById("generatedKeyMeta").innerText = "";
+                renderGeneratedKeysList();
+            }
+        }
+
+        function renderGeneratedKeysList() {
+            let listEl = document.getElementById("adminKeysList");
+            let countEl = document.getElementById("keysCountBadge");
+            let searchQ = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
+
+            let keys = Object.keys(generatedKeys);
+            if (searchQ) {
+                keys = keys.filter(k => {
+                    let info = generatedKeys[k] || {};
+                    return k.toLowerCase().includes(searchQ) ||
+                           (info.name || "").toLowerCase().includes(searchQ) ||
+                           (info.mobile || "").includes(searchQ);
+                });
+            }
+
+            countEl.innerText = keys.length;
+
+            if (keys.length === 0) {
+                listEl.innerHTML = "<div style='padding:10px; color:#6c757d; text-align:center;'>No matching records found.</div>";
+                return;
+            }
+
+            listEl.innerHTML = keys.slice().reverse().map(k => {
+                let info = generatedKeys[k];
+                let sName = info.name ? info.name : "N/A";
+                let sMob = info.mobile ? info.mobile : "N/A";
+                let isExpired = info.expiryTimestamp && Date.now() > info.expiryTimestamp;
+                let statusTag = isExpired ? "<span style='color:#dc3545; font-weight:bold;'>[Expired]</span>" : "<span style='color:#198754; font-weight:bold;'>[Active]</span>";
+
+                return `<div class="key-item">
+                    <div>
+                        <strong style="color:#0d6efd;">👤 ${sName}</strong> &nbsp;|&nbsp; <strong>📞 ${sMob}</strong> ${statusTag}<br>
+                        <span style="font-family:monospace; font-weight:bold;">Key: ${k}</span> &mdash; <small style="color:#6c757d;">${info.label} (${info.days} Days)</small>
+                    </div>
+                    <div style="display:flex; gap:5px;">
+                        <button class="btn btn-sm btn-warning" onclick="useKeyForActivation('${k}')">Use</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteSingleKey('${k}')">Delete</button>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function useKeyForActivation(key) {
+            document.getElementById("activationKeyInput").value = key;
+            closeModal('adminModal');
+            openModal('upgradeModal');
+        }
+        
+        function switchPlanCategory(cat) {
+            document.getElementById('planCatCpct').style.display = (cat === 'cpct') ? 'flex' : 'none';
+            document.getElementById('planCatAg3').style.display = (cat === 'ag3') ? 'flex' : 'none';
+            document.getElementById('planCatJja').style.display = (cat === 'jja') ? 'flex' : 'none';
+            document.getElementById('planCatCombo').style.display = (cat === 'combo') ? 'flex' : 'none';
+
+            document.getElementById('tabBtnCpct').className = (cat === 'cpct') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
+            document.getElementById('tabBtnAg3').className = (cat === 'ag3') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
+            document.getElementById('tabBtnJja').className = (cat === 'jja') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
+            document.getElementById('tabBtnCombo').className = (cat === 'combo') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
+        }
+
+        function selectPlan(name, days, price, el) {
+            selectedPlanName = name;
+            selectedPlanDays = days;
+            document.querySelectorAll('.pricing-card').forEach(card => card.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('selectedPlanNameText').innerText = `${name} (₹${price})`;
+        }
+
+        function openMyPlansModal() {
+            checkProExpiration();
+            let badge = document.getElementById("modalPlanStatus");
+            let desc = document.getElementById("modalPlanDesc");
+            if (isProActive) {
+                badge.style.color = "#198754";
+                let who = currentStudent ? `${currentStudent.name} (${currentStudent.mobile}) - ` : "";
+                badge.innerText = `${who}Pro Plan Active (${selectedPlanName})`;
+                let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - new Date().getTime()) / (1000 * 60 * 60 * 24)));
+                desc.innerText = `Your subscription is active. Time remaining: approx. ${daysLeft} Days.`;
+            } else {
+                badge.style.color = "#6c757d";
+                badge.innerText = "Free Mode Active";
+                desc.innerText = "Duration restricted to max 2 minutes in Free mode. Sign in with your registered mobile number or upgrade to Pro for 1 to 30 mins tests.";
+            }
+            openModal('myPlansModal');
+        }
+
+        async function activateProLicense() {
+            let key = document.getElementById('activationKeyInput').value.trim();
+            if (!key) {
+                alert("Please enter an activation key.");
+                return;
+            }
+
+            let keyData = generatedKeys[key] || null;
+            if (!keyData && isCloudReady && db) {
+                try {
+                    const doc = await db.collection("student_keys").doc(key).get();
+                    if (doc.exists) {
+                        keyData = doc.data();
+                        generatedKeys[key] = keyData;
+                        saveStoredKeys();
+                    }
+                } catch (e) {}
+            }
+
+            if (keyData) {
+                let validityDays = keyData.days;
+                selectedPlanName = keyData.label;
+                selectedPlanDays = validityDays;
+                isProActive = true;
+                proExpiryTimestamp = keyData.expiryTimestamp || (new Date().getTime() + (validityDays * 24 * 60 * 60 * 1000));
+                if (keyData.name && keyData.mobile) {
+                    currentStudent = { name: keyData.name, mobile: keyData.mobile };
+                }
+                saveStudentSession();
+                updateNavbarSessionUI();
+                
+                alert(`Pro Plan Activated Successfully: ${keyData.label} (${validityDays} Days)!`);
+                closeModal('upgradeModal');
+            } else {
+                alert("Invalid or expired activation key.");
+            }
+        }
+
+        function checkProExpiration() {
+            if (isProActive && proExpiryTimestamp) {
+                let now = new Date().getTime();
+                if (now > proExpiryTimestamp) {
+                    isProActive = false;
+                    proExpiryTimestamp = null;
+                    saveStudentSession();
+                    updateNavbarSessionUI();
+                    alert("Your Pro Plan subscription has expired. Switched back to Free Mode.");
+                }
+            }
+        }
+
+        function switchCategory(cat) { 
+            currentCategory = cat; 
+            let buttons = document.querySelectorAll("#examTabs .nav-link");
+            buttons.forEach((btn, idx) => {
+                if ((idx + 1) === cat) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+
+            let isMphcTab = (cat >= 3 && cat <= 6);
+            document.getElementById("marksCardCol").style.display = isMphcTab ? "block" : "none";
+            
+            let isHindi = (cat % 2 !== 0);
+            document.getElementById("fontSelectCol").style.display = isHindi ? "block" : "none";
+
+            let userBox = document.getElementById("userInput");
+            userBox.placeholder = isHindi ? "यहाँ लिखना प्रारंभ करें..." : "Start typing here...";
+
+            loadPassagesDropdown(); 
+            applySelectedFont();
+            resetTest();
+        }
+
+        function applySelectedFont() {
+            let isHindi = (currentCategory % 2 !== 0);
+            let refBox = document.getElementById("referenceBox");
+            let userBox = document.getElementById("userInput");
+            let ruleBadge = document.getElementById("examRuleInfo");
+
+            refBox.className = "typing-box font-mangal";
+            userBox.className = "user-textarea font-mangal";
+
+            if (!isHindi) {
+                refBox.className = "typing-box font-english";
+                userBox.className = "user-textarea font-english";
+                ruleBadge.innerText = "Mode: English Layout Active";
+            } else {
+                ruleBadge.innerText = "Mode: Remington Gail";
+            }
+        }
+
+        function loadPassagesDropdown() {
+            let select = document.getElementById("passageSelect");
+            select.innerHTML = "";
+            (passageStore[currentCategory] || []).forEach(p => {
+                let opt = document.createElement("option");
+                opt.value = p.id;
+                opt.textContent = p.title;
+                select.appendChild(opt);
+            });
+            loadSelectedPassage();
+        }
+
+        function loadSelectedPassage() {
+            let selectId = document.getElementById("passageSelect").value;
+            let list = passageStore[currentCategory] || [];
+            let item = list.find(p => p.id == selectId) || list[0];
+            if (item) {
+                originalPassageText = (item.text || "").normalize('NFC');
+                renderReferenceText("");
+            }
+        }
+
+        function handleTimerSelectionChange() {
+            checkProExpiration();
+            let val = parseInt(document.getElementById("timerSelect").value);
+            if (val > 2 && !isProActive) {
+                alert("3 to 30 minutes tests require a Pro Plan. Please sign in with your registered mobile number.");
+                document.getElementById("timerSelect").value = "2";
+                timeLeft = 120;
+                totalSelectedTime = 120;
+            } else {
+                timeLeft = val * 60;
+                totalSelectedTime = timeLeft;
+            }
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById("timeDisp").innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function resetTest() {
+            if (timerInterval) clearInterval(timerInterval);
+            isTestRunning = false;
+            testStartTime = null;
+            backspaceCount = 0;
+            pendingChhotiIMatra = false;
+            let userBox = document.getElementById("userInput");
+            userBox.value = "";
+            userBox.disabled = false;
+            handleTimerSelectionChange();
+            document.getElementById("wpmDisp").innerText = "0";
+            document.getElementById("netWpmDisp").innerText = "0";
+            document.getElementById("accuracyDisp").innerText = "100%";
+            document.getElementById("backspaceDisp").innerText = "0";
+            document.getElementById("marksDisp").innerText = "50.0";
+            loadSelectedPassage();
+        }
+
+        function ensureTimerStarted() {
+            if (!isTestRunning && !document.getElementById("userInput").disabled) {
+                isTestRunning = true;
+                testStartTime = Date.now();
+                if (timerInterval) clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    let elapsedSec = Math.floor((Date.now() - testStartTime) / 1000);
+                    timeLeft = Math.max(0, totalSelectedTime - elapsedSec);
+
+                    let mins = Math.floor(timeLeft / 60);
+                    let secs = timeLeft % 60;
+                    document.getElementById("timeDisp").innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+                    let currentText = document.getElementById("userInput").value.normalize('NFC');
+                    if (currentText.length > 0) calculateLiveStats(currentText);
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        finishTest();
+                    }
+                }, 20);
+            }
+        }
+
+        function normalizeHindiWord(word) {
+            return (word || "").normalize('NFC').replace(/\u200B|\u200C|\u200D|\uFEFF/g, "").trim();
+        }
+
+        function splitHindiGraphemes(str) {
+            let clean = (str || "").normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, "");
+            if (!clean) return [];
+            let matches = clean.match(/[\u0900-\u097F](?:[\u093C\u094D\u093E-\u094C\u0901-\u0903\u0951-\u0954])*|./gu);
+            return matches || Array.from(clean);
+        }
+
+        function applyRemingtonChar(keyChar) {
+            let mapped = remingtonGailMap[keyChar];
+            if (!mapped) return;
+
+            let userBox = document.getElementById("userInput");
+            let start = userBox.selectionStart;
+            let end = userBox.selectionEnd;
+            let val = userBox.value;
+
+            let before = val.substring(0, start);
+            let after = val.substring(end);
+
+            if (keyChar === 'f') {
+                pendingChhotiIMatra = true;
+                userBox.value = before + "ि" + after;
+                userBox.setSelectionRange(before.length + 1, before.length + 1);
+                handleTypingInput();
+                return;
+            }
+
+            if (pendingChhotiIMatra && before.endsWith("ि")) {
+                let firstChar = mapped.charAt(0);
+                if (/^[\u0915-\u0939\u0958-\u095F]$/.test(firstChar)) {
+                    before = before.slice(0, -1) + mapped + "ि";
+                    if (!mapped.endsWith("्")) {
+                        pendingChhotiIMatra = false;
+                    }
+                    userBox.value = before + after;
+                    userBox.setSelectionRange(before.length, before.length);
+                    handleTypingInput();
+                    return;
+                } else {
+                    pendingChhotiIMatra = false;
+                }
+            }
+
+            if (mapped === "ा" && before.endsWith("्")) {
+                before = before.slice(0, -1);
+                if (pendingChhotiIMatra && after.startsWith("ि")) {
+                    after = after.slice(1);
+                    before = before + "ि";
+                    pendingChhotiIMatra = false;
+                }
+                userBox.value = before + after;
+                userBox.setSelectionRange(before.length, before.length);
+                handleTypingInput();
+                return;
+            }
+
+            if (keyChar === 'Z') {
+                let match = before.match(/([\u0915-\u0939\u0958-\u095F][\u093E-\u094C\u0901-\u0903]*)$/);
+                if (match) {
+                    let syll = match[1];
+                    before = before.slice(0, before.length - syll.length) + "र्" + syll;
+                    userBox.value = before + after;
+                    userBox.setSelectionRange(before.length, before.length);
+                    handleTypingInput();
+                    return;
+                }
+            }
+
+            if (before.endsWith("अ")) {
+                if (mapped === "ा") {
+                    userBox.value = before.slice(0, -1) + "आ" + after;
+                    userBox.setSelectionRange(before.length, before.length);
+                    handleTypingInput();
+                    return;
+                }
+                if (mapped === "ो") {
+                    userBox.value = before.slice(0, -1) + "ओ" + after;
+                    userBox.setSelectionRange(before.length, before.length);
+                    handleTypingInput();
+                    return;
+                }
+                if (mapped === "ै") {
+                    userBox.value = before.slice(0, -1) + "औ" + after;
+                    userBox.setSelectionRange(before.length, before.length);
+                    handleTypingInput();
+                    return;
+                }
+            }
+            if (before.endsWith("ए") && mapped === "े") {
+                userBox.value = before.slice(0, -1) + "ऐ" + after;
+                userBox.setSelectionRange(before.length, before.length);
+                handleTypingInput();
+                return;
+            }
+
+            insertAtCursor(mapped);
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === "Backspace") {
+                pendingChhotiIMatra = false;
+                let allowBackspace = document.getElementById("toggleBackspace").checked;
+                if (!allowBackspace) { e.preventDefault(); return; }
+                if (isTestRunning) {
+                    backspaceCount++;
+                    document.getElementById("backspaceDisp").innerText = backspaceCount;
+                }
+                return;
+            }
+            if (e.key === " ") {
+                pendingChhotiIMatra = false;
+            }
+            if (e.ctrlKey || e.altKey || e.metaKey || e.key.length !== 1) return;
+            ensureTimerStarted();
+
+            let isHindi = (currentCategory % 2 !== 0);
+            if (isHindi && remingtonGailMap.hasOwnProperty(e.key)) {
+                e.preventDefault();
+                applyRemingtonChar(e.key);
+            }
+        }
+
+        function insertAtCursor(char) {
+            let userBox = document.getElementById("userInput");
+            let start = userBox.selectionStart, end = userBox.selectionEnd, val = userBox.value;
+            userBox.value = val.substring(0, start) + char + val.substring(end);
+            userBox.setSelectionRange(start + char.length, start + char.length);
+            handleTypingInput();
+        }
+
+        function handleTypingInput() {
+            let userBox = document.getElementById("userInput");
+            let rawText = userBox.value;
+            let userText = rawText.normalize('NFC');
+            if (userText.length > 0 && !isTestRunning) ensureTimerStarted();
+            processPostInput(rawText, userText);
+        }
+
+        function shouldAutoFinishTest(rawText, userText) {
+            let refTrimmed = originalPassageText.trim();
+            if (!refTrimmed) return false;
+
+            let refWords = refTrimmed.split(/\s+/).filter(Boolean);
+            let typedWords = userText.trim().length > 0 ? userText.trim().split(/\s+/).filter(Boolean) : [];
+
+            if (refWords.length === 0 || typedWords.length < refWords.length) return false;
+
+            let endsWithWhitespace = /\s$/.test(rawText);
+            if (endsWithWhitespace) return true;
+
+            let lastRefWord = normalizeHindiWord(refWords[refWords.length - 1]);
+            let lastTypedWord = normalizeHindiWord(typedWords[typedWords.length - 1]);
+            return typedWords.length === refWords.length && lastTypedWord === lastRefWord;
+        }
+
+        function processPostInput(rawText, userText) {
+            renderReferenceText(userText);
+            calculateLiveStats(userText);
+            if (shouldAutoFinishTest(rawText, userText)) {
+                finishTest();
+            }
+        }
+
+        function renderReferenceText(userText = "") {
+            let refBox = document.getElementById("referenceBox");
+            let isHighlightOn = document.getElementById("toggleHighlight").checked;
+            if (!isHighlightOn) { refBox.innerText = originalPassageText; return; }
+
+            let refClusters = splitHindiGraphemes(originalPassageText);
+            let userClusters = splitHindiGraphemes(userText);
+
+            let html = "";
+            for (let i = 0; i < refClusters.length; i++) {
+                let cluster = refClusters[i];
+                if (i < userClusters.length) {
+                    html += (userClusters[i] === cluster)
+                        ? `<span class="char-correct">${cluster}</span>`
+                        : `<span class="char-incorrect">${cluster}</span>`;
+                } else if (i === userClusters.length) {
+                    html += `<span class="char-current">${cluster}</span>`;
+                } else {
+                    html += `<span class="char-pending">${cluster}</span>`;
+                }
+            }
+            refBox.innerHTML = html;
+        }
+
+        function computeMetrics(userText, elapsedSec) {
+            let safeSec = Math.max(1, elapsedSec);
+            let minutes = safeSec / 60;
+
+            let refClusters = splitHindiGraphemes(originalPassageText);
+            let userClusters = splitHindiGraphemes(userText);
+
+            let totalUnits = userClusters.length;
+            let correctUnits = 0, incorrectUnits = 0;
+            for (let i = 0; i < totalUnits; i++) {
+                if (i < refClusters.length && userClusters[i] === refClusters[i]) correctUnits++;
+                else incorrectUnits++;
+            }
+
+            let grossWpm = totalUnits > 0 ? Math.round((totalUnits / 5) / minutes) : 0;
+            let accuracy = totalUnits > 0 ? Math.max(0, Math.min(100, Math.round((correctUnits / totalUnits) * 100))) : 100;
+            let netUnits = Math.max(0, totalUnits - incorrectUnits);
+            let netWpm = totalUnits > 0 ? Math.max(0, Math.round((netUnits / 5) / minutes)) : 0;
+            return { grossWpm, netWpm, accuracy, correctChars: correctUnits, incorrectChars: incorrectUnits };
+        }
+
+        function calculateLiveStats(userText) {
+            let elapsedSec = testStartTime ? Math.max(1, (Date.now() - testStartTime) / 1000) : 1;
+            let metrics = computeMetrics(userText, elapsedSec);
+            document.getElementById("wpmDisp").innerText = metrics.grossWpm;
+            document.getElementById("netWpmDisp").innerText = metrics.netWpm;
+            document.getElementById("accuracyDisp").innerText = metrics.accuracy + "%";
+        }
+
+        function alignTypedWordsToReference(refWords, typedWords) {
+            let n = refWords.length;
+            let m = typedWords.length;
+            if (m === 0) return { correctWords: 0, incorrectWords: 0 };
+
+            let dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+            for (let i = 1; i <= n; i++) {
+                let rWord = normalizeHindiWord(refWords[i - 1]);
+                for (let j = 1; j <= m; j++) {
+                    let tWord = normalizeHindiWord(typedWords[j - 1]);
+                    if (rWord === tWord) {
+                        dp[i][j] = dp[i - 1][j - 1] + 1;
+                    } else {
+                        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                    }
+                }
+            }
+
+            let correctWords = dp[n][m];
+            let incorrectWords = Math.max(0, m - correctWords);
+            return { correctWords, incorrectWords };
+        }
+
+        function finishTest() {
+            if (timerInterval) clearInterval(timerInterval);
+            isTestRunning = false;
+            document.getElementById("userInput").disabled = true;
+
+            let userText = document.getElementById("userInput").value.trim().normalize('NFC');
+            let refWords = originalPassageText.trim().split(/\s+/).filter(Boolean);
+            let typedWords = userText.length > 0 ? userText.split(/\s+/).filter(Boolean) : [];
+
+            let { correctWords, incorrectWords } = alignTypedWordsToReference(refWords, typedWords);
+
+            let timeTakenSec = testStartTime ? Math.max(1, Math.round((Date.now() - testStartTime) / 1000)) : Math.max(1, totalSelectedTime - timeLeft);
+            let metrics = computeMetrics(userText, timeTakenSec);
+            let mins = Math.floor(timeTakenSec / 60), secs = timeTakenSec % 60;
+
+            document.getElementById("resTotalWords").innerText = typedWords.length;
+            document.getElementById("resCorrectWords").innerText = correctWords;
+            document.getElementById("resIncorrectWords").innerText = incorrectWords;
+            document.getElementById("resBackspaces").innerText = backspaceCount;
+            document.getElementById("resGrossWpm").innerText = metrics.grossWpm + " WPM";
+            document.getElementById("resNetWpm").innerText = metrics.netWpm + " WPM";
+            document.getElementById("resAccuracy").innerText = metrics.accuracy + "%";
+            document.getElementById("resTimeTaken").innerText = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+            let isMphcTab = (currentCategory >= 3 && currentCategory <= 6);
+            document.getElementById("resMarksBox").style.display = isMphcTab ? "block" : "none";
+            let marks = Math.max(0, 50 - (incorrectWords * 0.5) - (backspaceCount * 0.25)).toFixed(2);
+            document.getElementById("resMarks").innerText = `${marks} / 50`;
+
+            openModal('resultModal');
+        }
+
+        window.onload = async function() {
+            initFirebaseCloud();
+            applyAdminButtonVisibility();
+            loadStoredKeys();
+            await restoreStudentSession();
+            switchCategory(1);
+        };
+    </script>
+</body>
+</html>
