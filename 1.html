@@ -611,6 +611,26 @@
             } catch (e) {}
         }
 
+        function checkPlanExpiryNow() {
+            if (isProActive && proExpiryTimestamp && Date.now() > proExpiryTimestamp) {
+                isProActive = false;
+                proExpiryTimestamp = null;
+                saveStudentSession();
+                updateNavbarSessionUI();
+
+                const timerSelect = document.getElementById("timerSelect");
+                if (timerSelect && parseInt(timerSelect.value, 10) > 2) {
+                    timerSelect.value = "2";
+                    if (typeof handleTimerSelectionChange === "function") {
+                        handleTimerSelectionChange();
+                    }
+                }
+                alert("Aapka Pro Plan time khatam hone par expire ho gaya hai. Ab Free Mode (Max 2 Min) chal raha hai.");
+            }
+        }
+
+        setInterval(checkPlanExpiryNow, 10000);
+
         async function restoreStudentSession() {
             try {
                 let raw = localStorage.getItem(STORAGE_STUDENT_SESSION);
@@ -624,8 +644,13 @@
                     proExpiryTimestamp = data.proExpiryTimestamp;
                     selectedPlanName = data.selectedPlanName || "Pro Plan";
                     selectedPlanDays = data.selectedPlanDays || 30;
+                } else {
+                    isProActive = false;
+                    proExpiryTimestamp = null;
+                    saveStudentSession();
                 }
                 updateNavbarSessionUI();
+                checkPlanExpiryNow();
 
                 if (currentStudent && currentStudent.mobile) {
                     await checkAndApplyProByMobile(currentStudent.mobile, currentStudent.name, true);
@@ -636,6 +661,7 @@
         async function checkAndApplyProByMobile(mobile, name, silent = false) {
             let cleanMobile = normalizeMobile(mobile);
             let matchedRecord = null;
+            const now = Date.now();
 
             if (isCloudReady && db) {
                 try {
@@ -644,7 +670,7 @@
                         .get();
                     qSnap.forEach(doc => {
                         let rec = doc.data();
-                        if (rec && rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
+                        if (rec && rec.expiryTimestamp && now <= rec.expiryTimestamp) {
                             if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
                                 matchedRecord = rec;
                             }
@@ -654,7 +680,6 @@
                     console.warn("Cloud lookup error:", e);
                 }
             }
-
             if (!matchedRecord) {
                 Object.values(generatedKeys).forEach(rec => {
                     if (rec && normalizeMobile(rec.mobile) === cleanMobile) {
