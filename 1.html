@@ -770,6 +770,21 @@
         function closeModal(id) {
             document.getElementById(id).style.display = 'none';
         }
+
+        async function loginStudent() {
+            let name = document.getElementById("loginNameInput").value.trim();
+            let mobile = normalizeMobile(document.getElementById("loginMobileInput").value);
+
+            if (!name) {
+                alert("Please enter your full name.");
+                return;
+            }
+            if (mobile.length !== 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            let btn = document.getElementById("loginSubmitBtn");
             btn.disabled = true;
             btn.innerText = "Checking Plan...";
 
