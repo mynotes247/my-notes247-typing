@@ -758,146 +758,18 @@
             alert("You have been signed out.");
         }
 
-        function openModal(id) { 
-            document.getElementById(id).style.display = 'block'; 
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
             if (id === 'upgradeModal') switchPlanCategory('cpct');
             if (id === 'loginModal') {
                 document.getElementById("loginNameInput").value = "";
                 document.getElementById("loginMobileInput").value = "";
             }
         }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
-            if (currentStudent && currentStudent.mobile) {
-                studentBadge.style.display = "inline-block";
-                studentBadge.innerText = `👤 ${currentStudent.name} (${currentStudent.mobile})`;
-                loginBtn.style.display = "none";
-                logoutBtn.style.display = "inline-block";
-            } else {
-                studentBadge.style.display = "none";
-                loginBtn.style.display = "inline-block";
-                logoutBtn.style.display = "none";
-            }
-
-            if (isProActive) {
-                planBadge.className = "badge bg-warning";
-                planBadge.innerHTML = `Plan: Pro Active (${selectedPlanName})`;
-            } else {
-                planBadge.className = "badge bg-success";
-                planBadge.innerHTML = "Plan: Free Mode (Max 2 Min)";
-
-        function saveStudentSession() {
-            try {
-                localStorage.setItem(STORAGE_STUDENT_SESSION, JSON.stringify({
-                    student: currentStudent,
-                    isProActive: isProActive,
-                    proExpiryTimestamp: proExpiryTimestamp,
-                    selectedPlanName: selectedPlanName,
-                    selectedPlanDays: selectedPlanDays
-                }));
-            } catch (e) {}
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
         }
-
-        async function restoreStudentSession() {
-            try {
-                let raw = localStorage.getItem(STORAGE_STUDENT_SESSION);
-                if (!raw) return;
-                let data = JSON.parse(raw);
-                if (!data) return;
-
-                currentStudent = data.student || null;
-                if (data.isProActive && data.proExpiryTimestamp && Date.now() <= data.proExpiryTimestamp) {
-                    isProActive = true;
-                    proExpiryTimestamp = data.proExpiryTimestamp;
-                    selectedPlanName = data.selectedPlanName || "Pro Plan";
-                    selectedPlanDays = data.selectedPlanDays || 30;
-                }
-                updateNavbarSessionUI();
-
-                if (currentStudent && currentStudent.mobile) {
-                    await checkAndApplyProByMobile(currentStudent.mobile, currentStudent.name, true);
-                }
-            } catch (e) {}
-        }
-
-        async function checkAndApplyProByMobile(mobile, name, silent = false) {
-            let cleanMobile = normalizeMobile(mobile);
-            let matchedRecord = null;
-
-            if (isCloudReady && db) {
-                try {
-                    const qSnap = await db.collection("student_keys")
-                        .where("mobile", "==", cleanMobile)
-                        .get();
-                    qSnap.forEach(doc => {
-                        let rec = doc.data();
-                        if (rec && rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
-                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
-                                matchedRecord = rec;
-                            }
-                        }
-                    });
-                } catch (e) {
-                    console.warn("Cloud lookup error:", e);
-                }
-            }
-
-            if (!matchedRecord) {
-                Object.values(generatedKeys).forEach(rec => {
-                    if (rec && normalizeMobile(rec.mobile) === cleanMobile) {
-                        if (rec.expiryTimestamp && Date.now() <= rec.expiryTimestamp) {
-                            if (!matchedRecord || rec.expiryTimestamp > matchedRecord.expiryTimestamp) {
-                                matchedRecord = rec;
-                            }
-                        }
-                    }
-                });
-            }
-
-            currentStudent = {
-                name: (name || (matchedRecord && matchedRecord.name) || "Student").trim(),
-                mobile: cleanMobile
-            };
-
-            if (matchedRecord) {
-                isProActive = true;
-                proExpiryTimestamp = matchedRecord.expiryTimestamp;
-                selectedPlanName = matchedRecord.label;
-                selectedPlanDays = matchedRecord.days;
-                saveStudentSession();
-                updateNavbarSessionUI();
-
-                if (!silent) {
-                    let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
-                    alert(`Welcome ${currentStudent.name}!\nYour Pro Plan (${selectedPlanName}) has been activated automatically.\nRemaining validity: approx. ${daysLeft} days.`);
-                }
-                return true;
-            } else {
-                isProActive = false;
-                proExpiryTimestamp = null;
-                saveStudentSession();
-                updateNavbarSessionUI();
-                if (!silent) {
-                    alert(`Signed in as ${currentStudent.name} (${cleanMobile}).\nNo active Pro subscription found for this mobile number. Free Mode (Max 2 Min) is active.`);
-                }
-                return false;
-            }
-        }
-
-        async function loginStudent() {
-            let name = document.getElementById("loginNameInput").value.trim();
-            let mobile = normalizeMobile(document.getElementById("loginMobileInput").value);
-
-            if (!name) {
-                alert("Please enter your full name.");
-                return;
-            }
-            if (mobile.length !== 10) {
-                alert("Please enter a valid 10-digit mobile number.");
-                return;
-            }
-
-            let btn = document.getElementById("loginSubmitBtn");
             btn.disabled = true;
             btn.innerText = "Checking Plan...";
 
