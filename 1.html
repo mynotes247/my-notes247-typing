@@ -1071,24 +1071,29 @@
                 } catch (e) {}
             }
 
-            if (keyData) {
-                let validityDays = keyData.days;
-                selectedPlanName = keyData.label;
-                selectedPlanDays = validityDays;
-                isProActive = true;
-                proExpiryTimestamp = keyData.expiryTimestamp || (new Date().getTime() + (validityDays * 24 * 60 * 60 * 1000));
-                if (keyData.name && keyData.mobile) {
-                    currentStudent = { name: keyData.name, mobile: keyData.mobile };
-                }
-                saveStudentSession();
-                updateNavbarSessionUI();
-                
-                alert(`Pro Plan Activated Successfully: ${keyData.label} (${validityDays} Days)!`);
-                closeModal('upgradeModal');
-            } else {
-                alert("Invalid or expired activation key.");
-            }
-        }
+           if (keyData) {
+    let now = Date.now();
+    if (keyData.expiryTimestamp && now > keyData.expiryTimestamp) {
+        alert("This activation key has expired.");
+        return;
+    }
+
+    let validityDays = keyData.days;
+    selectedPlanName = keyData.label;
+    selectedPlanDays = validityDays;
+    isProActive = true;
+    proExpiryTimestamp = keyData.expiryTimestamp || (now + (validityDays * 24 * 60 * 60 * 1000));
+    if (keyData.name && keyData.mobile) {
+        currentStudent = { name: keyData.name, mobile: keyData.mobile };
+    }
+    saveStudentSession();
+    updateNavbarSessionUI();
+
+    alert(`Pro Plan Activated Successfully: ${keyData.label} (${validityDays} Days)!`);
+    closeModal('upgradeModal');
+} else {
+    alert("Invalid or expired activation key.");
+}
 
         function checkProExpiration() {
             if (isProActive && proExpiryTimestamp) {
