@@ -1072,13 +1072,7 @@
             }
 
            if (keyData) {
-    let now = Date.now();
-    if (keyData.expiryTimestamp && now > keyData.expiryTimestamp) {
-        alert("This activation key has expired.");
-        return;
-    }
-
-    now = Date.now();
+                let now = Date.now();
                 if (keyData.expiryTimestamp && now > keyData.expiryTimestamp) {
                     alert("This activation key has expired.");
                     return;
