@@ -214,6 +214,7 @@
                         <div class="col-md-6">
                             <label class="form-label">Select Exam / Plan Category:</label>
                             <select id="adminExamSelect" class="form-select">
+                                <option value="ALL_IN_ONE">All in One (CPCT + MPHC AG3 + JJA)</option>
                                 <option value="CPCT">CPCT (Hindi + English)</option>
                                 <option value="MPHC_AG3">MP High Court AG3 (Hindi + English)</option>
                                 <option value="MPHC_JJA">MP High Court JJA (Hindi + English)</option>
@@ -224,6 +225,7 @@
                         <div class="col-md-6">
                             <label class="form-label">Select Plan Validity:</label>
                             <select id="adminPlanSelect" class="form-select">
+                                <option value="5|5 Mins Test">5 Mins (₹1 Trial / Expiry Test)</option>
                                 <option value="30|1 Month">1 Month (30 Days)</option>
                                 <option value="60|2 Months" selected>2 Months (60 Days)</option>
                                 <option value="90|3 Months">3 Months (90 Days)</option>
@@ -291,15 +293,22 @@
             </div>
             <div class="modal-body">
                 <div style="display: flex; gap: 5px; margin-bottom: 15px; justify-content: center; flex-wrap: wrap;" id="planTabNav">
-                    <button class="plan-tab-btn active-plan-tab" id="tabBtnCpct" onclick="switchPlanCategory('cpct')">CPCT Plans</button>
+                    <button class="plan-tab-btn active-plan-tab" id="tabBtnAllInOne" onclick="switchPlanCategory('allinone')">All in One (Test)</button>
+                    <button class="plan-tab-btn" id="tabBtnCpct" onclick="switchPlanCategory('cpct')">CPCT Plans</button>
                     <button class="plan-tab-btn" id="tabBtnAg3" onclick="switchPlanCategory('ag3')">MPHC AG3 Plans</button>
                     <button class="plan-tab-btn" id="tabBtnJja" onclick="switchPlanCategory('jja')">MPHC JJA Plans</button>
                     <button class="plan-tab-btn" id="tabBtnCombo" onclick="switchPlanCategory('combo')">CPCT + MPHC Combo</button>
                 </div>
 
-                <div id="planCatCpct" class="row">
+                <div id="planCatAllInOne" class="row">
+                    <div class="col-md-4"><div class="pricing-card selected" onclick="selectPlan('All in One (5 Mins Test)', 5, 1, this)"><h5>5 Mins (Expiry Test)</h5><h4 style="color:#198754;">₹1</h4><p style="font-size:0.75rem;">All Exams • 5 Mins Validity</p></div></div>
+                    <div class="col-md-4"><div class="pricing-card" onclick="selectPlan('All in One 1 Month', 30, 199, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹199</h4><p style="font-size:0.75rem;">All Exams • 30 Days Validity</p></div></div>
+                    <div class="col-md-4"><div class="pricing-card" onclick="selectPlan('All in One 3 Months', 90, 449, this)"><h5>3 Months</h5><h4 style="color:#dc3545;">₹449</h4><p style="font-size:0.75rem;">All Exams • 90 Days Validity</p></div></div>
+                </div>
+
+                <div id="planCatCpct" class="row" style="display:none;">
                     <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 1 Month', 30, 99, this)"><h5>1 Month</h5><h4 style="color:#0d6efd;">₹99</h4><p style="font-size:0.75rem;">30 Days Validity</p></div></div>
-                    <div class="col-md-3"><div class="pricing-card selected" onclick="selectPlan('CPCT 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
+                    <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 2 Months', 60, 149, this)"><h5>2 Months</h5><h4 style="color:#198754;">₹149</h4><p style="font-size:0.75rem;">60 Days Validity</p></div></div>
                     <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 3 Months', 90, 229, this)"><h5>3 Months</h5><h4 style="color:#ffc107;">₹229</h4><p style="font-size:0.75rem;">90 Days Validity</p></div></div>
                     <div class="col-md-3"><div class="pricing-card" onclick="selectPlan('CPCT 6 Months', 180, 499, this)"><h5>6 Months</h5><h4 style="color:#dc3545;">₹499</h4><p style="font-size:0.75rem;">180 Days Validity</p></div></div>
                 </div>
@@ -331,7 +340,7 @@
 
                 <div style="background: #e8f8f0; border: 2px dashed #198754; padding: 15px; border-radius: 8px; text-align: center; margin-top: 12px;">
                     <h5 style="color: #198754; margin-top:0;">Manual Activation Key (Optional)</h5>
-                    <p style="font-size: 0.85rem; color: #555;">Selected Plan: <strong id="selectedPlanNameText">CPCT 2 Months (₹149)</strong>. Enter an activation key below if you have one.</p>
+                    <p style="font-size: 0.85rem; color: #555;">Selected Plan: <strong id="selectedPlanNameText">All in One (5 Mins Test) (₹1)</strong>. Enter an activation key below if you have one.</p>
                     <input type="text" id="activationKeyInput" class="form-control" placeholder="Enter Unique Activation Key" style="margin-bottom: 10px; text-align: center; font-weight: bold;">
                     <button class="btn btn-success" style="width: 100%;" onclick="activateProLicense()">Activate Plan Now</button>
                 </div>
@@ -363,7 +372,7 @@
         // FIREBASE CONFIG (Paste your Firebase Project Config here)
         // Without config, the app runs in Local Browser Mode.
         // =========================================================================
-       const FIREBASE_CONFIG = {
+        const FIREBASE_CONFIG = {
             apiKey: "AIzaSyADDuJy-YqkE1kwiH9O_JblOogaqrMH4Lmc",
             authDomain: "mynotes27pro.firebaseapp.com",
             projectId: "mynotes27pro",
@@ -414,8 +423,9 @@
         
         let isProActive = false;
         let proExpiryTimestamp = null;
-        let selectedPlanName = "CPCT 2 Months";
-        let selectedPlanDays = 60;
+        let selectedPlanName = "All in One (5 Mins Test)";
+        let selectedPlanDays = 5;
+        let selectedPlanUnit = "minutes";
         let currentStudent = null;
 
         const remingtonGailMap = {
@@ -460,7 +470,7 @@
         // 3. MPHC AG3 HINDI (SET 1 - SET 20)
         // =========================================================================
         let mphcAg3HindiTexts = {
-            1: "आवेदकगण द्वारा व्‍यवहार प्रक्रिया संहिता की धारा 24 के अंतर्गत यह आवेदन उन्‍नीसवें अति. मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट  प्रक्षेपण प्रकरण एम.ए.सी.सी. 8267/2023 एवं द्वितीय अति. मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट प्रक्षेपण प्रकरण एम.ए.सी.सी. 8272/2023 को एक ही न्यायालय में अंतर्निहित किए जाने हेतु प्रस्तुत किया गया है। आवेदकगण की ओर से प्रस्तुत उक्‍त आवेदन पत्र में यह अभिकथन किया गया है कि आवेदकगण द्वारा मोटर दुर्घटना में आई चोटों की अनुमानित राशि प्राप्त करने हेतु दुर्घटना दावा प्रकरण प्रस्तुत किया गया है जो एम.ए.सी. सी. 8267/2023 के रूप में पंजीबद्ध तथा उन्‍नीसवां अति. मो.दु.दा. अधि., जबलपुर के स्‍पष्‍टीकरण हैं। उसी घटना से संबंधित एक अन्य दावा प्रकरण एम.ए.सी.सी. 8272/2023 द्वितीय अति. मो.दु.दा.अधि., जबलपुर के स्‍पष्‍टीकरण हैं। उक्त दोनों मामले एक ही दुर्घटना से संबंधित हैं इसलिए उक्त मामलों की सुनवाई एक साथ एक ही अधिकरण द्वारा किया जाना उचित है। अतः उक्त दोनों प्रकरणों को एक ही अधिकरण के स्‍पष्‍टीकरण अंतरित किये जाने का निवेदन किया गया है। अनावेदक क्र.3 बीमा कंपनी की ओर से आवेदन पत्र का लिखित उत्‍तर प्रस्‍तुत न कर प्रकरण एक ही अधिकरण में अं‍तरित किये जाने में आपत्ति न होना व्‍यक्‍त किया है। अनावेदक क्र.1 व 2 को अधिकरण के स्‍पष्‍ट पहलुओं मामलों में व्‍यक्‍त होना बताया गया है इसलिए उन्हें  सुने जाने की आवश्‍यकता नहीं है। उभयपक्ष के तर्क श्रवण किए गए एवं आवेदन का परिशीलन किया गया। एम.ए.सी.सी.क्र. 8267/2023 श्रीमती जयवती बाई व अन्य‍ वि. राजू अहिरवार व अन्य के रूप में पंजीबद्ध परन्तु उन्‍नीसवें अति.मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट निष्कर्ष है एवं उक्त दुर्घटना में अन्‍य लल्ला सिंह द्वारा भी अनुमानित राशि प्राप्‍त करने हेतु दावा प्रकरण अधिकरण के विवरण प्रस्‍तुत किया गया है जो एम.ए.सी.सी. 8272/2023 लल्ला सिंह वि. राजू अहिरवार व अन्य के रूप में पंजीबद्ध परन्तु द्वितीय अति.मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट निष्कर्ष है। दोनों मामले एक ही दुर्घटना से उद्भूत होना बताया गया है। अनावेदक क्र.3 बीमा कंपनी की ओर से प्रकरण एक ही अधिकरण में अंतर्निहित किये जाने में आपत्ति न होना व्‍यक्‍त किया गया है। भिन्‍न-भिन्‍न अधिकरण द्वारा पारित होने वाले अधिनिर्णय में विरोधाभास की संभावना न रहे इस दृष्टि से उक्त मामलों को न्यायोचित निराकरण हेतु एक ही अधिकरण में अंतर्निहित किया जाना उचित होगा।",
+            1: "आवेदकगण द्वारा व्‍यवहार प्रक्रिया संहिता की धारा 24 के अंतर्गत यह आवेदन उन्‍नीसवें अति. मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट  प्रक्षेपण प्रकरण एम.ए.सी.सी. 8267/2023 एवं द्वितीय अति. मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट प्रक्षेपण प्रकरण एम.ए.सी.सी. 8272/2023 को एक ही न्यायालय में अंतर्निहित किए जाने हेतु प्रस्तुत किया गया है। आवेदकगण की ओर से प्रस्तुत उक्‍त आवेदन पत्र में यह अभिकथन किया गया है कि आवेदकगण द्वारा मोटर दुर्घटना में आई चोटों की अनुमानित राशि प्राप्त करने हेतु दुर्घटना दावा प्रकरण प्रस्तुत किया गया है जो एम.ए.सी. सी. 8267/2023 के रूप में पंजीबद्ध तथा उन्‍नीसवां अति. मो.दु.दा. अधि., जबलपुर के स्‍पष्‍टीकरण हैं। उसी घटना से संबंधित एक अन्य दावा प्रकरण एम.ए.सी.सी. 8272/2023 द्वितीय अति. मो.दु.दा.अधि., जबलपुर के स्‍पष्‍टीकरण हैं। उक्त दोनों मामले एक ही दुर्घटना से संबंधित हैं इसलिए उक्त मामलों की सुनवाई एक साथ एक ही अधिकरण द्वारा किया जाना उचित है। अतः उक्त दोनों प्रकरणों को एक ही अधिकरण के स्‍पष्‍टीकरण अंतरित किये जाने का निवेदन किया गया है। अनावेदक क्र.3 बीमा कंपनी की ओर से आवेदन पत्र का लिखित उत्‍तर प्रस्‍तुत न कर प्रकरण एक ही अधिकरण में अं‍तरित किये जाने में आपत्ति न होना व्‍यक्‍त किया है। अनावेदक क्र.1 व 2 को अधिकरण के स्‍पष्‍ट पहलुओं मामलों में व्‍यक्‍त होना बताया गया है इसलिए उन्हें  सुने जाने की आवश्‍यकता नहीं है। उभयपक्ष के तर्क श्रवण किए गए एवं आवेदन का परिशीलन किया गया। एम.ए.सी.सी.क्र. 8267/2023 श्रीमती जयवती बाई व अन्य‍ वि. राजू अहिरवार व अन्य के रूप में पंजीबद्ध परन्तु उन्‍नीसवें अति.मो.दु.दा.अधि., जबलपुर के स्‍पष्‍ट निष्कर्ष है एवं उक्त दुर्घटना में अन्‍य लल्ला सिंह द्वारा भी अनुमानित राशि प्राप्‍त करने हेतु दावा प्रकरण अधिकरण के विवरण प्रस्‍तुत किया गया है जो एम.ए.सी.सी. 8272/2023 लल्ला सिंह वि. राजू अहिरवार व अन्य के रूप में पंजीबद्ध परन्तु द्वितीय अति.मो.दु.दा.अधि., जबलपुर के स्‍पष्‍टीकरण है। दोनों मामले एक ही दुर्घटना से उद्भूत होना बताया गया है। अनावेदक क्र.3 बीमा कंपनी की ओर से प्रकरण एक ही अधिकरण में अंतर्निहित किये जाने में आपत्ति न होना व्‍यक्‍त किया गया है। भिन्‍न-भिन्‍न अधिकरण द्वारा पारित होने वाले अधिनिर्णय में विरोधाभास की संभावना न रहे इस दृष्टि से उक्त मामलों को न्यायोचित निराकरण हेतु एक ही अधिकरण में अंतर्निहित किया जाना उचित होगा।",
             2: "यहाँ MPHC AG3 Hindi Set 2 का मैटर लिखें",
             3: "यहाँ MPHC AG3 Hindi Set 3 का मैटर लिखें",
             4: "यहाँ MPHC AG3 Hindi Set 4 का मैटर लिखें",
@@ -527,6 +537,23 @@
 
         function normalizeMobile(mob) {
             return (mob || "").replace(/\D/g, "").slice(-10);
+        }
+
+        function computeExpiryTimestamp(days, unit = "days", startTime = Date.now()) {
+            if (unit === "minutes") {
+                return startTime + (days * 60 * 1000);
+            }
+            return startTime + (days * 24 * 60 * 60 * 1000);
+        }
+
+        function formatRemainingValidity(expiryTs, unit = "days") {
+            let diffMs = Math.max(0, expiryTs - Date.now());
+            if (unit === "minutes" || diffMs < 60 * 60 * 1000) {
+                let minsLeft = Math.max(1, Math.ceil(diffMs / (1000 * 60)));
+                return `approx. ${minsLeft} Min(s)`;
+            }
+            let daysLeft = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+            return `approx. ${daysLeft} Day(s)`;
         }
 
         function applyAdminButtonVisibility() {
@@ -606,13 +633,15 @@
                     isProActive: isProActive,
                     proExpiryTimestamp: proExpiryTimestamp,
                     selectedPlanName: selectedPlanName,
-                    selectedPlanDays: selectedPlanDays
+                    selectedPlanDays: selectedPlanDays,
+                    selectedPlanUnit: selectedPlanUnit
                 }));
             } catch (e) {}
         }
 
-        function checkPlanExpiryNow() {
-            if (isProActive && proExpiryTimestamp && Date.now() > proExpiryTimestamp) {
+        function expireProPlanIfNeeded(showNotice = true) {
+            if (!isProActive || !proExpiryTimestamp) return false;
+            if (Date.now() > proExpiryTimestamp) {
                 isProActive = false;
                 proExpiryTimestamp = null;
                 saveStudentSession();
@@ -625,8 +654,20 @@
                         handleTimerSelectionChange();
                     }
                 }
-                alert("Aapka Pro Plan time khatam hone par expire ho gaya hai. Ab Free Mode (Max 2 Min) chal raha hai.");
+                if (showNotice) {
+                    alert("Aapka Pro Plan expire ho gaya hai. Ab Free Mode (Max 2 Min) active hai.");
+                }
+                return true;
             }
+            return false;
+        }
+
+        function checkPlanExpiryNow() {
+            expireProPlanIfNeeded(true);
+        }
+
+        function checkProExpiration() {
+            expireProPlanIfNeeded(true);
         }
 
         setInterval(checkPlanExpiryNow, 10000);
@@ -644,13 +685,14 @@
                     proExpiryTimestamp = data.proExpiryTimestamp;
                     selectedPlanName = data.selectedPlanName || "Pro Plan";
                     selectedPlanDays = data.selectedPlanDays || 30;
+                    selectedPlanUnit = data.selectedPlanUnit || "days";
                 } else {
                     isProActive = false;
                     proExpiryTimestamp = null;
                     saveStudentSession();
                 }
                 updateNavbarSessionUI();
-                checkPlanExpiryNow();
+                expireProPlanIfNeeded(false);
 
                 if (currentStudent && currentStudent.mobile) {
                     await checkAndApplyProByMobile(currentStudent.mobile, currentStudent.name, true);
@@ -702,12 +744,13 @@
                 proExpiryTimestamp = matchedRecord.expiryTimestamp;
                 selectedPlanName = matchedRecord.label;
                 selectedPlanDays = matchedRecord.days;
+                selectedPlanUnit = matchedRecord.unit || "days";
                 saveStudentSession();
                 updateNavbarSessionUI();
 
                 if (!silent) {
-                    let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
-                    alert(`Welcome ${currentStudent.name}!\nYour Pro Plan (${selectedPlanName}) has been activated automatically.\nRemaining validity: approx. ${daysLeft} days.`);
+                    let remText = formatRemainingValidity(proExpiryTimestamp, selectedPlanUnit);
+                    alert(`Welcome ${currentStudent.name}!\nYour Pro Plan (${selectedPlanName}) has been activated automatically.\nRemaining validity: ${remText}.`);
                 }
                 return true;
             } else {
@@ -758,63 +801,15 @@
             alert("You have been signed out.");
         }
 
-        function openModal(id) {
-            document.getElementById(id).style.display = 'block';
-            if (id === 'upgradeModal') switchPlanCategory('cpct');
-            if (id === 'loginModal') {
-                document.getElementById("loginNameInput").value = "";
-                document.getElementById("loginMobileInput").value = "";
-            }
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-
-        async function loginStudent() {
-            let name = document.getElementById("loginNameInput").value.trim();
-            let mobile = normalizeMobile(document.getElementById("loginMobileInput").value);
-
-            if (!name) {
-                alert("Please enter your full name.");
-                return;
-            }
-            if (mobile.length !== 10) {
-                alert("Please enter a valid 10-digit mobile number.");
-                return;
-            }
-
-            let btn = document.getElementById("loginSubmitBtn");
-            btn.disabled = true;
-            btn.innerText = "Checking Plan...";
-
-            await checkAndApplyProByMobile(mobile, name, false);
-
-            btn.disabled = false;
-            btn.innerText = "Sign In & Check Plan";
-            closeModal("loginModal");
-        }
-
-        function logoutStudent() {
-            currentStudent = null;
-            isProActive = false;
-            proExpiryTimestamp = null;
-            try {
-                localStorage.removeItem(STORAGE_STUDENT_SESSION);
-            } catch (e) {}
-            updateNavbarSessionUI();
-            handleTimerSelectionChange();
-            alert("You have been signed out.");
-        }
-
         function openModal(id) { 
             document.getElementById(id).style.display = 'block'; 
-            if (id === 'upgradeModal') switchPlanCategory('cpct');
+            if (id === 'upgradeModal') switchPlanCategory('allinone');
             if (id === 'loginModal') {
                 document.getElementById("loginNameInput").value = "";
                 document.getElementById("loginMobileInput").value = "";
             }
         }
+
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
         function openAdminModal() {
@@ -860,8 +855,10 @@
             let examCode = document.getElementById("adminExamSelect").value;
             let examText = document.getElementById("adminExamSelect").options[document.getElementById("adminExamSelect").selectedIndex].text;
             let planParts = document.getElementById("adminPlanSelect").value.split("|");
-            let days = parseInt(planParts[0], 10);
+            let durationVal = parseInt(planParts[0], 10);
             let planLabel = planParts[1];
+            let unit = durationVal === 5 ? "minutes" : "days";
+            let codeTag = unit === "minutes" ? `${durationVal}M` : `${durationVal}D`;
 
             let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             let randomPart = "";
@@ -869,24 +866,25 @@
                 randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
             }
 
-            let newKey = `${examCode}-${days}D-${randomPart}`;
+            let newKey = `${examCode}-${codeTag}-${randomPart}`;
             while (generatedKeys.hasOwnProperty(newKey)) {
                 randomPart = "";
                 for (let i = 0; i < 6; i++) {
                     randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
                 }
-                newKey = `${examCode}-${days}D-${randomPart}`;
+                newKey = `${examCode}-${codeTag}-${randomPart}`;
             }
 
             let fullLabel = `${examText} (${planLabel})`;
             let now = Date.now();
-            let expiryTimestamp = now + (days * 24 * 60 * 60 * 1000);
+            let expiryTimestamp = computeExpiryTimestamp(durationVal, unit, now);
 
             let keyRecord = {
                 key: newKey,
                 name: studentName,
                 mobile: studentMobile,
-                days: days,
+                days: durationVal,
+                unit: unit,
                 label: fullLabel,
                 createdAt: now,
                 expiryTimestamp: expiryTimestamp
@@ -910,8 +908,9 @@
             genBtn.disabled = false;
             genBtn.innerText = "Generate Key & Link to Student Mobile";
 
+            let validityText = unit === "minutes" ? `${durationVal} Mins` : `${durationVal} Days`;
             document.getElementById("generatedKeyOutput").value = newKey;
-            document.getElementById("generatedKeyMeta").innerText = `Student: ${studentName} (${studentMobile}) | Plan: ${fullLabel} | Validity: ${days} Days`;
+            document.getElementById("generatedKeyMeta").innerText = `Student: ${studentName} (${studentMobile}) | Plan: ${fullLabel} | Validity: ${validityText}`;
             document.getElementById("adminStudentNameInput").value = "";
             document.getElementById("adminStudentMobileInput").value = "";
             renderGeneratedKeysList();
@@ -994,11 +993,12 @@
                 let sMob = info.mobile ? info.mobile : "N/A";
                 let isExpired = info.expiryTimestamp && Date.now() > info.expiryTimestamp;
                 let statusTag = isExpired ? "<span style='color:#dc3545; font-weight:bold;'>[Expired]</span>" : "<span style='color:#198754; font-weight:bold;'>[Active]</span>";
+                let valText = info.unit === "minutes" ? `${info.days} Mins` : `${info.days} Days`;
 
                 return `<div class="key-item">
                     <div>
                         <strong style="color:#0d6efd;">👤 ${sName}</strong> &nbsp;|&nbsp; <strong>📞 ${sMob}</strong> ${statusTag}<br>
-                        <span style="font-family:monospace; font-weight:bold;">Key: ${k}</span> &mdash; <small style="color:#6c757d;">${info.label} (${info.days} Days)</small>
+                        <span style="font-family:monospace; font-weight:bold;">Key: ${k}</span> &mdash; <small style="color:#6c757d;">${info.label} (${valText})</small>
                     </div>
                     <div style="display:flex; gap:5px;">
                         <button class="btn btn-sm btn-warning" onclick="useKeyForActivation('${k}')">Use</button>
@@ -1015,11 +1015,13 @@
         }
         
         function switchPlanCategory(cat) {
+            document.getElementById('planCatAllInOne').style.display = (cat === 'allinone') ? 'flex' : 'none';
             document.getElementById('planCatCpct').style.display = (cat === 'cpct') ? 'flex' : 'none';
             document.getElementById('planCatAg3').style.display = (cat === 'ag3') ? 'flex' : 'none';
             document.getElementById('planCatJja').style.display = (cat === 'jja') ? 'flex' : 'none';
             document.getElementById('planCatCombo').style.display = (cat === 'combo') ? 'flex' : 'none';
 
+            document.getElementById('tabBtnAllInOne').className = (cat === 'allinone') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
             document.getElementById('tabBtnCpct').className = (cat === 'cpct') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
             document.getElementById('tabBtnAg3').className = (cat === 'ag3') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
             document.getElementById('tabBtnJja').className = (cat === 'jja') ? 'plan-tab-btn active-plan-tab' : 'plan-tab-btn';
@@ -1029,21 +1031,22 @@
         function selectPlan(name, days, price, el) {
             selectedPlanName = name;
             selectedPlanDays = days;
+            selectedPlanUnit = name.toLowerCase().includes("min") ? "minutes" : "days";
             document.querySelectorAll('.pricing-card').forEach(card => card.classList.remove('selected'));
             el.classList.add('selected');
             document.getElementById('selectedPlanNameText').innerText = `${name} (₹${price})`;
         }
 
         function openMyPlansModal() {
-            checkProExpiration();
+            expireProPlanIfNeeded(true);
             let badge = document.getElementById("modalPlanStatus");
             let desc = document.getElementById("modalPlanDesc");
             if (isProActive) {
                 badge.style.color = "#198754";
                 let who = currentStudent ? `${currentStudent.name} (${currentStudent.mobile}) - ` : "";
                 badge.innerText = `${who}Pro Plan Active (${selectedPlanName})`;
-                let daysLeft = Math.max(1, Math.ceil((proExpiryTimestamp - new Date().getTime()) / (1000 * 60 * 60 * 24)));
-                desc.innerText = `Your subscription is active. Time remaining: approx. ${daysLeft} Days.`;
+                let remText = formatRemainingValidity(proExpiryTimestamp, selectedPlanUnit);
+                desc.innerText = `Your subscription is active. Time remaining: ${remText}.`;
             } else {
                 badge.style.color = "#6c757d";
                 badge.innerText = "Free Mode Active";
@@ -1071,7 +1074,7 @@
                 } catch (e) {}
             }
 
-           if (keyData) {
+            if (keyData) {
                 let now = Date.now();
                 if (keyData.expiryTimestamp && now > keyData.expiryTimestamp) {
                     alert("This activation key has expired.");
@@ -1079,32 +1082,23 @@
                 }
 
                 let validityDays = keyData.days;
+                let unit = keyData.unit || (validityDays === 5 ? "minutes" : "days");
                 selectedPlanName = keyData.label;
                 selectedPlanDays = validityDays;
+                selectedPlanUnit = unit;
                 isProActive = true;
-                proExpiryTimestamp = keyData.expiryTimestamp || (now + (validityDays * 24 * 60 * 60 * 1000));
+                proExpiryTimestamp = keyData.expiryTimestamp || computeExpiryTimestamp(validityDays, unit, now);
                 if (keyData.name && keyData.mobile) {
                     currentStudent = { name: keyData.name, mobile: keyData.mobile };
                 }
                 saveStudentSession();
                 updateNavbarSessionUI();
 
-               alert(`Pro Plan Activated Successfully: ${keyData.label} (${validityDays}) days`);
+                let valLabel = unit === "minutes" ? `${validityDays} Mins` : `${validityDays} Days`;
+                alert(`Pro Plan Activated Successfully: ${keyData.label} (${valLabel})`);
                 closeModal('upgradeModal');
             } else {
                 alert("Invalid or expired activation key.");
-            }
-
-        function checkProExpiration() {
-            if (isProActive && proExpiryTimestamp) {
-                let now = new Date().getTime();
-                if (now > proExpiryTimestamp) {
-                    isProActive = false;
-                    proExpiryTimestamp = null;
-                    saveStudentSession();
-                    updateNavbarSessionUI();
-                    alert("Your Pro Plan subscription has expired. Switched back to Free Mode.");
-                }
             }
         }
 
@@ -1171,7 +1165,7 @@
         }
 
         function handleTimerSelectionChange() {
-            checkProExpiration();
+            expireProPlanIfNeeded(true);
             let val = parseInt(document.getElementById("timerSelect").value);
             if (val > 2 && !isProActive) {
                 alert("3 to 30 minutes tests require a Pro Plan. Please sign in with your registered mobile number.");
