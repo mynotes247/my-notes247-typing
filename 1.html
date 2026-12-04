@@ -1493,7 +1493,7 @@
 
             let isMphcTab = (currentCategory >= 3 && currentCategory <= 6);
             document.getElementById("resMarksBox").style.display = isMphcTab ? "block" : "none";
-            let marks = Math.max(0, 50 - (incorrectWords * 0.5) - (backspaceCount * 0.25)).toFixed(2);
+            let marks = Math.max(0, 50 - (incorrectWords * 0.5) - (backspaceCount * 0.1)).toFixed(2);
             document.getElementById("resMarks").innerText = `${marks} / 50`;
 
             openModal('resultModal');
