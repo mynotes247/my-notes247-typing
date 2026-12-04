@@ -74,6 +74,12 @@
         .char-current { background-color: #cfe2ff; border-left: 2px solid #0d6efd; color: #000; }
         .char-pending { color: #6c757d; }
 
+        .review-word { display: inline-block; padding: 1px 6px; margin: 2px; border-radius: 4px; font-weight: 600; }
+        .review-correct { background-color: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; }
+        .review-incorrect { background-color: #f8d7da; color: #842029; border: 1px solid #f5c2c7; text-decoration: underline; }
+        .review-missed { background-color: #fff3cd; color: #664d03; border: 1px solid #ffecb5; }
+        .review-typed-wrong { font-size: 0.78em; color: #dc3545; font-style: italic; margin-left: 3px; }
+
         .cloud-status { font-size: 0.78rem; padding: 4px 8px; border-radius: 4px; background: #e9ecef; color: #495057; display: inline-block; margin-bottom: 10px; }
     </style>
 </head>
@@ -278,6 +284,19 @@
                     <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>ACCURACY</small><br><strong id="resAccuracy" style="font-size:1.2rem; color:#0dcaf0;">100%</strong></div></div>
                     <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TIME TAKEN</small><br><strong id="resTimeTaken" style="font-size:1.2rem;">00:00</strong></div></div>
                     <div class="col-md-12" id="resMarksBox"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>MPHC MARKS OBTAINED (Out of 50)</small><br><strong id="resMarks" style="font-size:1.5rem; color:#ffc107;">50.0 / 50</strong></div></div>
+                    <div class="col-md-12" id="resPassageReviewBox" style="text-align: left;">
+                        <div style="padding:12px; background:#f8f9fa; border:1px solid #ced4da; border-radius:6px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                                <strong style="font-size:0.9rem; color:#212529;">Passage Word-by-Word Review</strong>
+                                <div style="font-size:0.78rem; display:flex; gap:10px; flex-wrap:wrap;">
+                                    <span><span style="display:inline-block; width:10px; height:10px; background:#198754; border-radius:2px;"></span> Correct</span>
+                                    <span><span style="display:inline-block; width:10px; height:10px; background:#dc3545; border-radius:2px;"></span> Incorrect</span>
+                                    <span><span style="display:inline-block; width:10px; height:10px; background:#ffc107; border-radius:2px;"></span> Missed</span>
+                                </div>
+                            </div>
+                            <div id="resPassageReviewContent" style="max-height:190px; overflow-y:auto; background:#ffffff; padding:12px; border:1px solid #dee2e6; border-radius:4px; line-height:2.1rem; word-break:break-word;"></div>
+                        </div>
+                    </div>
                 </div>
                 <button class="btn btn-primary" style="width: 100%; padding: 10px;" onclick="closeModal('resultModal'); resetTest();">Take Test Again</button>
             </div>
@@ -388,7 +407,9 @@
         function initFirebaseCloud() {
             try {
                 if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined") {
-                    firebase.initializeApp(FIREBASE_CONFIG);
+                    if (!firebase.apps.length) {
+                        firebase.initializeApp(FIREBASE_CONFIG);
+                    }
                     db = firebase.firestore();
                     isCloudReady = true;
                 }
@@ -1467,6 +1488,90 @@
             return { correctWords, incorrectWords };
         }
 
+        function buildWordReviewItems(refWords, typedWords) {
+            let n = refWords.length;
+            let m = typedWords.length;
+            let dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+
+            for (let i = 1; i <= n; i++) {
+                let rWord = normalizeHindiWord(refWords[i - 1]);
+                for (let j = 1; j <= m; j++) {
+                    let tWord = normalizeHindiWord(typedWords[j - 1]);
+                    if (rWord === tWord) {
+                        dp[i][j] = dp[i - 1][j - 1] + 1;
+                    } else {
+                        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                    }
+                }
+            }
+
+            let matchedRefToTyped = new Array(n).fill(null);
+            let i = n, j = m;
+            while (i > 0 && j > 0) {
+                if (normalizeHindiWord(refWords[i - 1]) === normalizeHindiWord(typedWords[j - 1])) {
+                    matchedRefToTyped[i - 1] = typedWords[j - 1];
+                    i--;
+                    j--;
+                } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+                    i--;
+                } else {
+                    j--;
+                }
+            }
+
+            let items = [];
+            let typedIdx = 0;
+            for (let rIdx = 0; rIdx < n; rIdx++) {
+                let refWord = refWords[rIdx];
+                if (matchedRefToTyped[rIdx] !== null) {
+                    while (typedIdx < m && normalizeHindiWord(typedWords[typedIdx]) !== normalizeHindiWord(matchedRefToTyped[rIdx])) {
+                        typedIdx++;
+                    }
+                    items.push({ status: "correct", refWord: refWord, typedWord: typedWords[typedIdx] || refWord });
+                    if (typedIdx < m) typedIdx++;
+                } else if (typedIdx < m) {
+                    items.push({ status: "incorrect", refWord: refWord, typedWord: typedWords[typedIdx] });
+                    typedIdx++;
+                } else {
+                    items.push({ status: "missed", refWord: refWord, typedWord: "" });
+                }
+            }
+
+            while (typedIdx < m) {
+                items.push({ status: "incorrect", refWord: "(Extra)", typedWord: typedWords[typedIdx] });
+                typedIdx++;
+            }
+
+            return items;
+        }
+
+        function renderPassageWordReview(refWords, typedWords) {
+            let container = document.getElementById("resPassageReviewContent");
+            if (!container) return;
+
+            let isHindi = (currentCategory % 2 !== 0);
+            container.className = isHindi ? "font-mangal" : "font-english";
+            container.style.fontSize = isHindi ? "1.15rem" : "1rem";
+            container.style.lineHeight = isHindi ? "2.1rem" : "1.8rem";
+
+            if (!refWords.length) {
+                container.innerHTML = "<span style='color:#6c757d;'>No passage available.</span>";
+                return;
+            }
+
+            let items = buildWordReviewItems(refWords, typedWords);
+            container.innerHTML = items.map(item => {
+                if (item.status === "correct") {
+                    return `<span class="review-word review-correct">${item.refWord}</span>`;
+                }
+                if (item.status === "incorrect") {
+                    let wrongTag = item.typedWord ? `<span class="review-typed-wrong">[${item.typedWord}]</span>` : "";
+                    return `<span class="review-word review-incorrect">${item.refWord}${wrongTag}</span>`;
+                }
+                return `<span class="review-word review-missed">${item.refWord}</span>`;
+            }).join(" ");
+        }
+
         function finishTest() {
             if (timerInterval) clearInterval(timerInterval);
             isTestRunning = false;
@@ -1495,6 +1600,8 @@
             document.getElementById("resMarksBox").style.display = isMphcTab ? "block" : "none";
             let marks = Math.max(0, 50 - (incorrectWords * 0.5) - (backspaceCount * 0.1)).toFixed(2);
             document.getElementById("resMarks").innerText = `${marks} / 50`;
+
+            renderPassageWordReview(refWords, typedWords);
 
             openModal('resultModal');
         }
