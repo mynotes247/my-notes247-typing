@@ -1493,18 +1493,15 @@
                 ? Math.max(0, Math.min(100, Math.round((correctUnits / totalUnits) * 100)))
                 : 100;
 
-            // MPHC JJA (Category 5 & 6): (Correct Words - Incorrect Words) / Actual Minutes
+            // Net WPM = Right Words / Actual Minutes (Wrong words dobara minus nahi kiye jaate)
             if (currentCategory === 5 || currentCategory === 6) {
-                let netWords = Math.max(0, correctWords - incorrectWords);
                 let grossWpm = typedWords.length > 0 ? Number((typedWords.length / minutes).toFixed(2)) : 0;
-                let netWpm = netWords > 0 ? Number((netWords / minutes).toFixed(2)) : 0;
+                let netWpm = correctWords > 0 ? Number((correctWords / minutes).toFixed(2)) : 0;
                 return { grossWpm, netWpm, accuracy, correctWords, incorrectWords };
             }
 
-            // CPCT & MPHC AG3 (Category 1 to 4): Actual time spent se word-based Gross & Net WPM
-            let netWordsStandard = Math.max(0, correctWords - incorrectWords);
             let grossWpm = typedWords.length > 0 ? Math.round(typedWords.length / minutes) : 0;
-            let netWpm = netWordsStandard > 0 ? Math.round(netWordsStandard / minutes) : 0;
+            let netWpm = correctWords > 0 ? Math.round(correctWords / minutes) : 0;
 
             return { grossWpm, netWpm, accuracy, correctWords, incorrectWords };
         }
