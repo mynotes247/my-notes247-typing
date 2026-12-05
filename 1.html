@@ -1458,44 +1458,59 @@
             }
         }
 
+        function getActualElapsedSeconds() {
+            if (!testStartTime) return 0;
+            if (isTestRunning) {
+                return Math.max(0.1, (Date.now() - testStartTime) / 1000);
+            }
+            let finishedSec = Math.max(0.1, Math.round((Date.now() - testStartTime) / 1000));
+            return Math.min(totalSelectedTime, finishedSec);
+        }
+
         function computeMetrics(userText, elapsedSec) {
-            let safeSec = Math.max(1, elapsedSec);
+            let safeSec = Math.max(0.1, elapsedSec || 0);
             let minutes = safeSec / 60;
+
+            let refWords = originalPassageText.trim().split(/\s+/).filter(Boolean);
+            let typedWords = userText.trim().length > 0 ? userText.trim().split(/\s+/).filter(Boolean) : [];
+            let { correctWords, incorrectWords } = alignTypedWordsToReference(refWords, typedWords);
 
             let refClusters = splitHindiGraphemes(originalPassageText);
             let userClusters = splitHindiGraphemes(userText);
-
             let totalUnits = userClusters.length;
-            let correctUnits = 0, incorrectUnits = 0;
+            let correctUnits = 0;
             for (let i = 0; i < totalUnits; i++) {
                 if (i < refClusters.length && userClusters[i] === refClusters[i]) correctUnits++;
-                else incorrectUnits++;
             }
 
-            let accuracy = totalUnits > 0 ? Math.max(0, Math.min(100, Math.round((correctUnits / totalUnits) * 100))) : 100;
+            let accuracy = totalUnits > 0
+                ? Math.max(0, Math.min(100, Math.round((correctUnits / totalUnits) * 100)))
+                : 100;
 
-            // MPHC JJA (Category 5 & 6): Word-based Gross & Net WPM
+            // MPHC JJA (Category 5 & 6): (Correct Words - Incorrect Words) / Actual Minutes
             if (currentCategory === 5 || currentCategory === 6) {
-                let refWords = originalPassageText.trim().split(/\s+/).filter(Boolean);
-                let typedWords = userText.trim().length > 0 ? userText.trim().split(/\s+/).filter(Boolean) : [];
-                let { correctWords, incorrectWords } = alignTypedWordsToReference(refWords, typedWords);
                 let netWords = Math.max(0, correctWords - incorrectWords);
-
                 let grossWpm = typedWords.length > 0 ? Number((typedWords.length / minutes).toFixed(2)) : 0;
                 let netWpm = netWords > 0 ? Number((netWords / minutes).toFixed(2)) : 0;
-
-                return { grossWpm, netWpm, accuracy, correctChars: correctUnits, incorrectChars: incorrectUnits };
+                return { grossWpm, netWpm, accuracy, correctWords, incorrectWords };
             }
 
-            // CPCT & MPHC AG3: Character/Cluster-based WPM
-            let grossWpm = totalUnits > 0 ? Math.round((totalUnits / 5) / minutes) : 0;
-            let netUnits = Math.max(0, totalUnits - incorrectUnits);
-            let netWpm = totalUnits > 0 ? Math.max(0, Math.round((netUnits / 5) / minutes)) : 0;
-            return { grossWpm, netWpm, accuracy, correctChars: correctUnits, incorrectChars: incorrectUnits };
+            // CPCT & MPHC AG3 (Category 1 to 4): Actual time spent se word-based Gross & Net WPM
+            let netWordsStandard = Math.max(0, correctWords - incorrectWords);
+            let grossWpm = typedWords.length > 0 ? Math.round(typedWords.length / minutes) : 0;
+            let netWpm = netWordsStandard > 0 ? Math.round(netWordsStandard / minutes) : 0;
+
+            return { grossWpm, netWpm, accuracy, correctWords, incorrectWords };
         }
 
         function calculateLiveStats(userText) {
-            let elapsedSec = testStartTime ? Math.max(1, (Date.now() - testStartTime) / 1000) : 1;
+            let elapsedSec = getActualElapsedSeconds();
+            if (!elapsedSec || !userText.trim()) {
+                document.getElementById("wpmDisp").innerText = "0";
+                document.getElementById("netWpmDisp").innerText = "0";
+                document.getElementById("accuracyDisp").innerText = "100%";
+                return;
+            }
             let metrics = computeMetrics(userText, elapsedSec);
             document.getElementById("wpmDisp").innerText = metrics.grossWpm;
             document.getElementById("netWpmDisp").innerText = metrics.netWpm;
@@ -1620,9 +1635,13 @@
 
             let { correctWords, incorrectWords } = alignTypedWordsToReference(refWords, typedWords);
 
-            let timeTakenSec = testStartTime ? Math.max(1, Math.round((Date.now() - testStartTime) / 1000)) : Math.max(1, totalSelectedTime - timeLeft);
+            let timeTakenSec = testStartTime
+                ? Math.max(1, Math.min(totalSelectedTime, Math.round((Date.now() - testStartTime) / 1000)))
+                : Math.max(1, totalSelectedTime - timeLeft);
+
             let metrics = computeMetrics(userText, timeTakenSec);
-            let mins = Math.floor(timeTakenSec / 60), secs = timeTakenSec % 60;
+            let mins = Math.floor(timeTakenSec / 60);
+            let secs = timeTakenSec % 60;
 
             document.getElementById("resTotalWords").innerText = typedWords.length;
             document.getElementById("resCorrectWords").innerText = correctWords;
