@@ -160,7 +160,7 @@
             <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="netWpmDisp">0</div><div class="stat-lbl">Net WPM</div></div></div>
             <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="accuracyDisp">100%</div><div class="stat-lbl">Accuracy</div></div></div>
             <div class="col-md-2"><div class="stat-card"><div class="stat-val" id="backspaceDisp" style="color: #dc3545;">0</div><div class="stat-lbl">Backspaces</div></div></div>
-            <div class="col-md-2" id="marksCardCol"><div class="stat-card"><div class="stat-val" id="marksDisp" style="color: #0d6efd;">50.0</div><div class="stat-lbl">MPHC Marks</div></div></div>
+            <div class="col-md-2" id="marksCardCol"><div class="stat-card"><div class="stat-val" id="marksDisp" style="color: #0d6efd;">50.0</div><div class="stat-lbl" id="marksCardLbl">MPHC Marks</div></div></div>
         </div>
     </div>
 
@@ -283,7 +283,7 @@
                     <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>NET SPEED</small><br><strong id="resNetWpm" style="font-size:1.2rem; color:#198754;">0 WPM</strong></div></div>
                     <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>ACCURACY</small><br><strong id="resAccuracy" style="font-size:1.2rem; color:#0dcaf0;">100%</strong></div></div>
                     <div class="col-md-3"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>TIME TAKEN</small><br><strong id="resTimeTaken" style="font-size:1.2rem;">00:00</strong></div></div>
-                    <div class="col-md-12" id="resMarksBox"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small>MPHC MARKS OBTAINED (Out of 50)</small><br><strong id="resMarks" style="font-size:1.5rem; color:#ffc107;">50.0 / 50</strong></div></div>
+                    <div class="col-md-12" id="resMarksBox"><div style="padding:10px; background:#f8f9fa; border:1px solid #ddd; border-radius:4px;"><small id="resMarksLabel">MPHC MARKS OBTAINED (Out of 50)</small><br><strong id="resMarks" style="font-size:1.5rem; color:#ffc107;">50.0 / 50</strong></div></div>
                     <div class="col-md-12" id="resPassageReviewBox" style="text-align: left;">
                         <div style="padding:12px; background:#f8f9fa; border:1px solid #ced4da; border-radius:6px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -540,6 +540,10 @@
         }
 
         let generatedKeys = {};
+
+        function getMaxMarksForCategory(cat = currentCategory) {
+            return (cat === 5 || cat === 6) ? 40 : 50;
+        }
 
         function normalizeMobile(mob) {
             return (mob || "").replace(/\D/g, "").slice(-10);
@@ -1117,7 +1121,9 @@
             });
 
             let isMphcTab = (cat >= 3 && cat <= 6);
+            let isJjaTab = (cat === 5 || cat === 6);
             document.getElementById("marksCardCol").style.display = isMphcTab ? "block" : "none";
+            document.getElementById("marksCardLbl").innerText = isJjaTab ? "JJA Marks (Max 40)" : "MPHC Marks (Max 50)";
             
             let isHindi = (cat % 2 !== 0);
             document.getElementById("fontSelectCol").style.display = isHindi ? "block" : "none";
@@ -1202,7 +1208,7 @@
             document.getElementById("netWpmDisp").innerText = "0";
             document.getElementById("accuracyDisp").innerText = "100%";
             document.getElementById("backspaceDisp").innerText = "0";
-            document.getElementById("marksDisp").innerText = "50.0";
+            document.getElementById("marksDisp").innerText = getMaxMarksForCategory().toFixed(1);
             loadSelectedPassage();
         }
 
@@ -1509,12 +1515,19 @@
                 document.getElementById("wpmDisp").innerText = "0";
                 document.getElementById("netWpmDisp").innerText = "0";
                 document.getElementById("accuracyDisp").innerText = "100%";
+                document.getElementById("marksDisp").innerText = getMaxMarksForCategory().toFixed(1);
                 return;
             }
             let metrics = computeMetrics(userText, elapsedSec);
             document.getElementById("wpmDisp").innerText = metrics.grossWpm;
             document.getElementById("netWpmDisp").innerText = metrics.netWpm;
             document.getElementById("accuracyDisp").innerText = metrics.accuracy + "%";
+
+            if (currentCategory >= 3 && currentCategory <= 6) {
+                let maxMarks = getMaxMarksForCategory();
+                let liveMarks = Math.max(0, maxMarks - (metrics.incorrectWords * 0.5) - (backspaceCount * 0.1));
+                document.getElementById("marksDisp").innerText = liveMarks.toFixed(1);
+            }
         }
 
         function alignTypedWordsToReference(refWords, typedWords) {
@@ -1653,9 +1666,17 @@
             document.getElementById("resTimeTaken").innerText = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
 
             let isMphcTab = (currentCategory >= 3 && currentCategory <= 6);
+            let isJjaTab = (currentCategory === 5 || currentCategory === 6);
+            let maxMarks = getMaxMarksForCategory();
+
             document.getElementById("resMarksBox").style.display = isMphcTab ? "block" : "none";
-            let marks = Math.max(0, 50 - (incorrectWords * 0.5) - (backspaceCount * 0.1)).toFixed(2);
-            document.getElementById("resMarks").innerText = `${marks} / 50`;
+            let marksLabelEl = document.getElementById("resMarksLabel");
+            if (marksLabelEl) {
+                marksLabelEl.innerText = isJjaTab ? "MPHC JJA MARKS OBTAINED (Out of 40)" : "MPHC AG3 MARKS OBTAINED (Out of 50)";
+            }
+
+            let marks = Math.max(0, maxMarks - (incorrectWords * 0.5) - (backspaceCount * 0.1)).toFixed(2);
+            document.getElementById("resMarks").innerText = `${marks} / ${maxMarks}`;
 
             renderPassageWordReview(refWords, typedWords);
 
