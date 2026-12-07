@@ -115,7 +115,8 @@
             <div class="col-md-3" id="fontSelectCol">
                 <label class="form-label">Mangal Hindi Layout:</label>
                 <select id="fontSelect" class="form-select" onchange="applySelectedFont()">
-                    <option value="remington">Mangal (Remington Gail / Indic 3)</option>
+                    <option value="remington">Mangal (Remington Gail)</option>
+                    <option value="indic3">Mangal (Hindi Indic Input 3)</option>
                 </select>
             </div>
             <div class="col-md-2">
@@ -434,12 +435,15 @@
         const STORAGE_KEYS_DB = "mynotes247_generated_keys_v2";
         const STORAGE_STUDENT_SESSION = "mynotes247_student_session_v2";
 
+        const FULL_KSHA = "\u0915\u094D\u0937";      // क्ष
+        const HALF_KSHA = "\u0915\u094D\u0937\u094D";  // क्ष्
+
         let currentCategory = 1, timerInterval = null, timeLeft = 120, totalSelectedTime = 120, isTestRunning = false, backspaceCount = 0;
         let testStartTime = null;
         let originalPassageText = "";
         let pendingChhotiIMatra = false;
         let isComposingIndic = false;
-        
+
         let isProActive = false;
         let proExpiryTimestamp = null;
         let selectedPlanName = "All in One (5 Mins Test)";
@@ -541,6 +545,16 @@
         }
 
         let generatedKeys = {};
+
+        function isHindiCategory() {
+            return currentCategory % 2 !== 0;
+        }
+
+        function isRemingtonGailActive() {
+            if (!isHindiCategory()) return false;
+            const fontSel = document.getElementById("fontSelect");
+            return !fontSel || fontSel.value === "remington";
+        }
 
         function getMaxMarksForCategory(cat = currentCategory) {
             return (cat === 5 || cat === 6) ? 40 : 50;
@@ -1126,11 +1140,10 @@
             document.getElementById("marksCardCol").style.display = isMphcTab ? "block" : "none";
             document.getElementById("marksCardLbl").innerText = isJjaTab ? "JJA Marks (Max 40)" : "MPHC Marks (Max 50)";
             
-            let isHindi = (cat % 2 !== 0);
-            document.getElementById("fontSelectCol").style.display = isHindi ? "block" : "none";
+            document.getElementById("fontSelectCol").style.display = isHindiCategory() ? "block" : "none";
 
             let userBox = document.getElementById("userInput");
-            userBox.placeholder = isHindi ? "यहाँ लिखना प्रारंभ करें..." : "Start typing here...";
+            userBox.placeholder = isHindiCategory() ? "यहाँ लिखना प्रारंभ करें..." : "Start typing here...";
 
             loadPassagesDropdown(); 
             applySelectedFont();
@@ -1138,19 +1151,22 @@
         }
 
         function applySelectedFont() {
-            let isHindi = (currentCategory % 2 !== 0);
             let refBox = document.getElementById("referenceBox");
             let userBox = document.getElementById("userInput");
             let ruleBadge = document.getElementById("examRuleInfo");
 
-            if (!isHindi) {
+            if (!isHindiCategory()) {
                 refBox.className = "typing-box font-english";
                 userBox.className = "user-textarea font-english";
                 ruleBadge.innerText = "Mode: English Typing Active";
+            } else if (isRemingtonGailActive()) {
+                refBox.className = "typing-box font-mangal";
+                userBox.className = "user-textarea font-mangal";
+                ruleBadge.innerText = "Mode: Mangal Remington Gail";
             } else {
                 refBox.className = "typing-box font-mangal";
                 userBox.className = "user-textarea font-mangal";
-                ruleBadge.innerText = "Mode: Hindi Indic 3 / Remington";
+                ruleBadge.innerText = "Mode: Mangal Hindi Indic Input 3";
             }
             renderReferenceText(userBox.value || "");
         }
@@ -1237,27 +1253,76 @@
             }
         }
 
+        function hasWrongHalfKsha(typedStr, refStr) {
+            if (!isHindiCategory()) return false;
+            let t = (typedStr || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
+            let r = (refStr || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
+            if (t.includes(HALF_KSHA) && !r.includes(HALF_KSHA)) {
+                return true;
+            }
+            return false;
+        }
+
         // Strict normalization preserving matras, nukta, anusvara, chandrabindu, and halant (्)
         function normalizeHindiWord(word) {
             return (word || "")
-                .normalize('NFC')
+                .normalize("NFC")
                 .replace(/\u200B|\u200C|\u200D|\uFEFF/g, "")
                 .trim();
         }
 
         function splitHindiGraphemes(str) {
-            let clean = (str || "").normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, "");
+            let clean = (str || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
             if (!clean) return [];
-            let matches = clean.match(/[\u0900-\u097F](?:[\u093C\u094D\u093E-\u094C\u0901-\u0903\u0951-\u0954])*|./gu);
-            return matches || Array.from(clean);
+
+            if (!isHindiCategory()) {
+                return Array.from(clean);
+            }
+
+            let tokens = [];
+            let i = 0;
+            while (i < clean.length) {
+                if (clean.startsWith(HALF_KSHA, i)) {
+                    tokens.push(HALF_KSHA);
+                    i += HALF_KSHA.length;
+                    continue;
+                }
+                if (clean.startsWith(FULL_KSHA, i)) {
+                    tokens.push(FULL_KSHA);
+                    i += FULL_KSHA.length;
+                    continue;
+                }
+                let rest = clean.slice(i);
+                let m = rest.match(/^[\u0900-\u097F](?:[\u093C\u094D\u093E-\u094C\u0901-\u0903\u0951-\u0954])*/u);
+                if (m) {
+                    tokens.push(m[0]);
+                    i += m[0].length;
+                } else {
+                    tokens.push(clean[i]);
+                    i += 1;
+                }
+            }
+            return tokens;
         }
 
         // Exact cluster comparison: matra, halant (्), and half 'क्ष्' vs full 'क्ष' must match identically
         function isExactClusterMatch(typedCluster, refCluster) {
-            let t = (typedCluster || "").normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, "");
-            let r = (refCluster || "").normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, "");
+            let t = (typedCluster || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
+            let r = (refCluster || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
             if (!t || !r) return false;
+            if (isHindiCategory() && t === HALF_KSHA && r === FULL_KSHA) return false;
             return t === r;
+        }
+
+        function applyRemingtonChar(textarea, mappedChar) {
+            const start = textarea.selectionStart ?? textarea.value.length;
+            const end = textarea.selectionEnd ?? textarea.value.length;
+            const before = textarea.value.slice(0, start);
+            const after = textarea.value.slice(end);
+            textarea.value = before + mappedChar + after;
+            const nextPos = start + mappedChar.length;
+            textarea.selectionStart = nextPos;
+            textarea.selectionEnd = nextPos;
         }
 
         function handleCompositionStart() {
@@ -1291,11 +1356,30 @@
                 }
                 return;
             }
+
             if (e.key === " ") {
                 pendingChhotiIMatra = false;
             }
+
             if (e.ctrlKey || e.altKey || e.metaKey) return;
+            if (isComposingIndic || e.isComposing || e.keyCode === 229) {
+                ensureTimerStarted();
+                return;
+            }
+
             ensureTimerStarted();
+
+            // Remington Gail mapping only when in Hindi tab + Remington mode + physical English key
+            if (isRemingtonGailActive() && !e.altGraphKey && e.key && e.key.length === 1) {
+                const mapped = remingtonGailMap[e.key];
+                if (mapped) {
+                    e.preventDefault();
+                    const userBox = document.getElementById("userInput");
+                    applyRemingtonChar(userBox, mapped);
+                    const rawText = userBox.value;
+                    processPostInput(rawText, rawText.normalize('NFC'));
+                }
+            }
         }
 
         function handleTypingInput() {
@@ -1458,6 +1542,7 @@
             let tWord = normalizeHindiWord(tWordRaw);
             let rWord = normalizeHindiWord(rWordRaw);
             if (!tWord || !rWord) return false;
+            if (hasWrongHalfKsha(tWord, rWord)) return false;
             return tWord === rWord;
         }
 
@@ -1545,10 +1630,9 @@
             let container = document.getElementById("resPassageReviewContent");
             if (!container) return;
 
-            let isHindi = (currentCategory % 2 !== 0);
-            container.className = isHindi ? "font-mangal" : "font-english";
-            container.style.fontSize = isHindi ? "1.15rem" : "1rem";
-            container.style.lineHeight = isHindi ? "2.1rem" : "1.8rem";
+            container.className = isHindiCategory() ? "font-mangal" : "font-english";
+            container.style.fontSize = isHindiCategory() ? "1.15rem" : "1rem";
+            container.style.lineHeight = isHindiCategory() ? "2.1rem" : "1.8rem";
 
             if (!refWords.length) {
                 container.innerHTML = "<span style='color:#6c757d;'>No passage available.</span>";
