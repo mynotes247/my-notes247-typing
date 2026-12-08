@@ -1187,6 +1187,27 @@
             let selectId = document.getElementById("passageSelect").value;
             let list = passageStore[currentCategory] || [];
             let item = list.find(p => p.id == selectId) || list[0];
+
+            if (timerInterval) clearInterval(timerInterval);
+            isTestRunning = false;
+            testStartTime = null;
+            backspaceCount = 0;
+            pendingChhotiIMatra = false;
+            isComposingIndic = false;
+
+            let userBox = document.getElementById("userInput");
+            if (userBox) {
+                userBox.value = "";
+                userBox.disabled = false;
+            }
+
+            handleTimerSelectionChange();
+            document.getElementById("wpmDisp").innerText = "0";
+            document.getElementById("netWpmDisp").innerText = "0";
+            document.getElementById("accuracyDisp").innerText = "100%";
+            document.getElementById("backspaceDisp").innerText = "0";
+            document.getElementById("marksDisp").innerText = getMaxMarksForCategory().toFixed(1);
+
             if (item) {
                 originalPassageText = (item.text || "").normalize('NFC');
                 renderReferenceText("");
@@ -1263,7 +1284,6 @@
             return false;
         }
 
-        // Strict normalization preserving matras, nukta, anusvara, chandrabindu, and halant (्)
         function normalizeHindiWord(word) {
             return (word || "")
                 .normalize("NFC")
@@ -1305,7 +1325,6 @@
             return tokens;
         }
 
-        // Exact cluster comparison: matra, halant (्), and half 'क्ष्' vs full 'क्ष' must match identically
         function isExactClusterMatch(typedCluster, refCluster) {
             let t = (typedCluster || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
             let r = (refCluster || "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
@@ -1369,7 +1388,6 @@
 
             ensureTimerStarted();
 
-            // Remington Gail mapping only when in Hindi tab + Remington mode + physical English key
             if (isRemingtonGailActive() && !e.altGraphKey && e.key && e.key.length === 1) {
                 const mapped = remingtonGailMap[e.key];
                 if (mapped) {
@@ -1397,14 +1415,8 @@
             let refWords = refTrimmed.split(/\s+/).filter(Boolean);
             let typedWords = userText.trim().length > 0 ? userText.trim().split(/\s+/).filter(Boolean) : [];
 
-            if (refWords.length === 0 || typedWords.length < refWords.length) return false;
-
-            let endsWithWhitespace = /\s$/.test(rawText);
-            if (endsWithWhitespace) return true;
-
-            let lastRefWord = normalizeHindiWord(refWords[refWords.length - 1]);
-            let lastTypedWord = normalizeHindiWord(typedWords[typedWords.length - 1]);
-            return typedWords.length === refWords.length && isWordExactMatch(lastTypedWord, lastRefWord);
+            if (refWords.length === 0) return false;
+            return typedWords.length >= refWords.length;
         }
 
         function processPostInput(rawText, userText) {
