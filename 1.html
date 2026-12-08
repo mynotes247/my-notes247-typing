@@ -113,10 +113,9 @@
                 <select id="passageSelect" class="form-select" onchange="loadSelectedPassage()"></select>
             </div>
             <div class="col-md-3" id="fontSelectCol">
-                <label class="form-label">Mangal Hindi Layout:</label>
+                <label class="form-label">Hindi Layout:</label>
                 <select id="fontSelect" class="form-select" onchange="applySelectedFont()">
-                    <option value="remington">Mangal (Remington Gail)</option>
-                    <option value="indic3">Mangal (Hindi Indic Input 3)</option>
+                    <option value="remington" selected>Mangal (Remington Gail)</option>
                 </select>
             </div>
             <div class="col-md-2">
@@ -551,9 +550,7 @@
         }
 
         function isRemingtonGailActive() {
-            if (!isHindiCategory()) return false;
-            const fontSel = document.getElementById("fontSelect");
-            return !fontSel || fontSel.value === "remington";
+            return isHindiCategory();
         }
 
         function getMaxMarksForCategory(cat = currentCategory) {
@@ -1159,14 +1156,10 @@
                 refBox.className = "typing-box font-english";
                 userBox.className = "user-textarea font-english";
                 ruleBadge.innerText = "Mode: English Typing Active";
-            } else if (isRemingtonGailActive()) {
-                refBox.className = "typing-box font-mangal";
-                userBox.className = "user-textarea font-mangal";
-                ruleBadge.innerText = "Mode: Mangal Remington Gail";
             } else {
                 refBox.className = "typing-box font-mangal";
                 userBox.className = "user-textarea font-mangal";
-                ruleBadge.innerText = "Mode: Mangal Hindi Indic Input 3";
+                ruleBadge.innerText = "Mode: Mangal (Remington Gail)";
             }
             renderReferenceText(userBox.value || "");
         }
@@ -1409,14 +1402,13 @@
         }
 
         function shouldAutoFinishTest(rawText, userText) {
-            let refTrimmed = originalPassageText.trim();
-            if (!refTrimmed) return false;
+            if (timeLeft <= 0) return true;
 
-            let refWords = refTrimmed.split(/\s+/).filter(Boolean);
-            let typedWords = userText.trim().length > 0 ? userText.trim().split(/\s+/).filter(Boolean) : [];
+            let refClusters = splitHindiGraphemes(originalPassageText);
+            if (refClusters.length === 0) return false;
 
-            if (refWords.length === 0) return false;
-            return typedWords.length >= refWords.length;
+            let userClusters = splitHindiGraphemes(userText);
+            return userClusters.length >= refClusters.length;
         }
 
         function processPostInput(rawText, userText) {
